@@ -502,104 +502,104 @@ const RECAP_2026 = [
     date: 'July 31, 2026',
     title: 'First Video You Sent Me',
     photo: 'images/firstvid.mp4',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'I probably replayed this way too many times—it made my whole day instantly brighter.'
   },
   {
     date: 'August 2, 2026',
     title: 'Our First Call',
     photo: 'images/firstcall.jpg',
-    caption: 'Seeing your smile in person for the very first time—something I will never forget.'
+    caption: 'Hearing your voice for the first time made everything feel so warm and real.'
   },
   {
     date: 'August 7, 2026',
     title: 'First Ever Flowers For You',
     photo: 'images/firstflowers.jpg',
-    caption: 'Thank you for your warmth, your early gift, and every sweet memory before my voyage.'
+    caption: 'A small bouquet for someone who deserves all the prettiest things in the world.'
   },
   {
     date: 'September 11, 2026',
     title: 'First Edit',
     photo: 'images/firstedit.mp4',
-    caption: 'Reserved for our very first 2027 photo together the moment I step back on shore. ❤️'
+    caption: 'My very first edit made just for you—hoping it would put a smile on your face.'
   },
   {
     date: 'September 11, 2026',
     title: 'First Reaction From You',
     photo: 'images/firstreaction.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Seeing your reaction right after made every single minute of making it worth it.'
   },
   {
     date: 'September 27, 2026',
     title: 'First Photo I Took For You',
     photo: 'images/firstphototook.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'My first time behind the camera with you—and honestly, you made it effortless.'
   },
   {
     date: 'September 27, 2026',
     title: 'First Photo Together',
     photo: 'images/firstpictgt.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Our very first frame together—a memory I will always keep close to my heart.'
   },
   {
     date: 'September 27, 2026',
     title: 'You In My Jackets',
     photo: 'images/injacket1.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Somehow my jacket always looks ten times better on you than it ever did on me.'
   },
   {
     date: 'November 28, 2025',
     title: 'You In Red',
     photo: 'images/inred.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Red really is your color—effortlessly stunning without even trying.'
   },
   {
     date: 'November 10, 2026',
     title: 'You In Green',
     photo: 'images/ingreen.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Soft, calm, and glowing—every color just seems to suit you.'
   },
   {
     date: 'November 14, 2026',
     title: 'You In My Jackets',
     photo: 'images/injacket2.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Another day, another jacket stolen—and honestly, I never want it back.'
   },
   {
     date: 'November 14, 2026',
     title: 'The Day I Confessed My Love For You',
     photo: 'images/confess.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'The day I finally gathered the courage to tell you everything my heart had been holding.'
   },
   {
     date: '2026',
     title: 'Our Little Calls in 2026',
     photo: 'images/littlecalls.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'From random laughs to quiet late-night talks—every single call with you meant the world.'
   },
   {
     date: '2026',
     title: 'Favourite Edit',
     photo: 'images/favedit.mp4',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Still my absolute favorite edit of you—never gets old no matter how many times I watch it.'
   },
   {
     date: 'October 27, 2026',
     title: 'Favourite Picture of You',
     photo: 'images/favpic.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'My favorite picture of you in all of 2026—just pure warmth and my favorite smile.'
   },
   {
     date: '2026',
     title: 'Favourite 11:11',
     photo: 'images/fav11.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: 'Every 11:11 wish I made this year had your name written all over it.'
   },
   {
     date: 'November 17, 2026',
     title: 'Favourite Picture Together',
     photo: 'images/favpictgt.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
-  },
+    caption: 'My favorite memory of us before setting sail—counting down the days until our next one in 2027. ❤️'
+  }
 ];
 
 const recapModal = document.getElementById('recapModal');
