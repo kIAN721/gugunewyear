@@ -890,7 +890,7 @@ body[data-scene="newyear"] .switcher-pill {
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
 }
 
-/* Adaptive Photo Box (Fits any portrait, landscape, or square ratio without cropping) */
+/* Adaptive Media Box (Fits any portrait, landscape, or square photo/video without cropping) */
 .polaroid-photo-box {
   position: relative;
   width: 100%;
@@ -903,7 +903,8 @@ body[data-scene="newyear"] .switcher-pill {
   justify-content: center;
 }
 
-.polaroid-photo-box img {
+.polaroid-photo-box img,
+.polaroid-photo-box video {
   width: 100%;
   height: auto;
   max-height: 420px;

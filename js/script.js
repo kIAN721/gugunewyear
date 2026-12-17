@@ -1,11 +1,11 @@
 /* ==========================================================================
-   GUGUNEWYEAR - COMPLETE ENGINE (SNOWGLOBE, 7 ORNAMENTS, 7-STAR HEART, 2026 RECAP, AUDIO & TELEGRAM)
+   GUGUNEWYEAR - COMPLETE ENGINE (SNOWGLOBE, 7 ORNAMENTS, 7-STAR HEART, 2026 RECAP, 4-TRACK BGM & TELEGRAM)
    ========================================================================== */
 
 const APP_STATE = {
   activeScene: 'christmas', // 'christmas' | 'newyear'
-  xmasTargetDate: new Date('2026-12-25T00:00:00').getTime(),
-  nyTargetDate: new Date('2027-01-01T00:00:00').getTime(),
+  xmasTargetDate: new Date('2026-12-25T00:00:00+06:30').getTime(),
+  nyTargetDate: new Date('2027-01-01T00:00:00+06:30').getTime(),
   xmasUnlocked: false,
   nyUnlocked: false,
   devOverrideXmas: false,
@@ -101,6 +101,8 @@ function switchScene(targetScene, updateUrl = true) {
   sceneChristmas.classList.toggle('active', isXmas);
   sceneNewYear.classList.toggle('active', !isXmas);
 
+  switchBgmTrack(targetScene);
+
   if (updateUrl && window.history.replaceState) {
     const url = new URL(window.location.href);
     url.searchParams.set('tab', targetScene);
@@ -118,7 +120,7 @@ function initSceneFromUrl() {
     switchScene(tabParam, false);
   } else {
     const now = Date.now();
-    const dec26 = new Date('2026-12-26T00:00:00').getTime();
+    const dec26 = new Date('2026-12-26T00:00:00+06:30').getTime();
     switchScene(now >= dec26 ? 'newyear' : 'christmas', false);
   }
 }
@@ -465,11 +467,13 @@ function openMainLetterModal(letterData) {
 
   letterModal.classList.add('open');
   letterModal.setAttribute('aria-hidden', 'false');
+  switchBgmTrack('letter');
 }
 
 function closeMainLetterModal() {
   letterModal.classList.remove('open');
   letterModal.setAttribute('aria-hidden', 'true');
+  switchBgmTrack(APP_STATE.activeScene);
 }
 
 if (letterCloseX) letterCloseX.addEventListener('click', closeMainLetterModal);
@@ -481,37 +485,121 @@ if (letterModal) {
 }
 
 /* --------------------------------------------------------------------------
-   MANUAL 2026 YEAR RECAP TEMPLATE (ADD OR EDIT AS MANY PHOTOS AS YOU WANT!)
+   MANUAL 2026 YEAR RECAP TEMPLATE (SUPPORTS PHOTOS & VIDEOS)
    - date:    Date or month label (e.g., "Oct 2026")
    - title:   Short memory title
-   - photo:   Path to your image (e.g., "assets/recap1.jpg"). Leave "" for placeholder.
-   - caption: Description underneath the photo (English or Burmese)
+   - photo:   Path to your image or video (e.g., "images/westarttalk.jpg" or "images/clip1.mp4"). Leave "" for placeholder.
+   - caption: Description underneath the media (English or Burmese)
    -------------------------------------------------------------------------- */
 const RECAP_2026 = [
   {
     date: 'July 23, 2026',
     title: 'The Day We Started Talking',
-    photo: 'images/recap1.jpg', // Example: 'assets/recap1.jpg'
+    photo: 'images/starttalk.jpg',
     caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
   },
   {
-    date: 'First Meeting • 2026',
-    title: 'The Day We First Met',
-    photo: 'images/recap2.jpg', // Example: 'assets/recap2.jpg'
+    date: 'July 31, 2026',
+    title: 'First Video You Sent Me',
+    photo: 'images/firstvid.mp4',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'August 2, 2026',
+    title: 'Our First Call',
+    photo: 'images/firstcall.jpg',
     caption: 'Seeing your smile in person for the very first time—something I will never forget.'
   },
   {
-    date: 'Nov 2026',
-    title: 'Before Setting Sail',
-    photo: 'images/recap3.jpg', // Example: 'assets/recap3.jpg'
+    date: 'August 7, 2026',
+    title: 'First Ever Flowers For You',
+    photo: 'images/firstflowers.jpg',
     caption: 'Thank you for your warmth, your early gift, and every sweet memory before my voyage.'
   },
   {
-    date: 'Coming Soon • 2027',
-    title: 'Our Next Chapter Together',
-    photo: 'images/recap4.jpg', // Example: 'assets/recap4.jpg'
+    date: 'September 11, 2026',
+    title: 'First Edit',
+    photo: 'images/firstedit.mp4',
     caption: 'Reserved for our very first 2027 photo together the moment I step back on shore. ❤️'
-  }
+  },
+  {
+    date: 'September 11, 2026',
+    title: 'First Reaction From You',
+    photo: 'images/firstreaction.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'September 27, 2026',
+    title: 'First Photo I Took For You',
+    photo: 'images/firstphototook.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'September 27, 2026',
+    title: 'First Photo Together',
+    photo: 'images/firstpictgt.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'September 27, 2026',
+    title: 'You In My Jackets',
+    photo: 'images/injacket1.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'November 28, 2025',
+    title: 'You In Red',
+    photo: 'images/inred.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'November 10, 2026',
+    title: 'You In Green',
+    photo: 'images/ingreen.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'November 14, 2026',
+    title: 'You In My Jackets',
+    photo: 'images/injacket2.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'November 14, 2026',
+    title: 'The Day I Confessed My Love For You',
+    photo: 'images/confess.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: '2026',
+    title: 'Our Little Calls in 2026',
+    photo: 'images/littlecalls.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: '2026',
+    title: 'Favourite Edit',
+    photo: 'images/favedit.mp4',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'October 27, 2026',
+    title: 'Favourite Picture of You',
+    photo: 'images/favpic.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: '2026',
+    title: 'Favourite 11:11',
+    photo: 'images/fav11.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
+  {
+    date: 'November 17, 2026',
+    title: 'Favourite Picture Together',
+    photo: 'images/favpictgt.jpg',
+    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+  },
 ];
 
 const recapModal = document.getElementById('recapModal');
@@ -527,14 +615,20 @@ function renderRecapTimeline() {
     const row = document.createElement('div');
     row.className = 'recap-item';
 
-    const photoHtml = item.photo && item.photo.trim() !== ''
-      ? `<img src="${item.photo}" alt="${item.title}" loading="lazy" />`
-      : `<div class="polaroid-placeholder"><span>📸</span><small>Memory Photo Slot</small></div>`;
+    const mediaPath = item.photo ? item.photo.trim() : '';
+    const isVideo = /\.(mp4|webm|mov|ogg)$/i.test(mediaPath);
+
+    let mediaHtml = `<div class="polaroid-placeholder"><span>📸</span><small>Memory Photo Slot</small></div>`;
+    if (mediaPath !== '') {
+      mediaHtml = isVideo
+        ? `<video src="${mediaPath}" controls playsinline preload="metadata"></video>`
+        : `<img src="${mediaPath}" alt="${item.title}" loading="lazy" />`;
+    }
 
     row.innerHTML = `
       <span class="recap-star-dot"></span>
       <article class="polaroid-card">
-        <div class="polaroid-photo-box">${photoHtml}</div>
+        <div class="polaroid-photo-box">${mediaHtml}</div>
         <span class="polaroid-date">${item.date}</span>
         <h3 class="polaroid-title">${item.title}</h3>
         <p class="polaroid-caption">${item.caption}</p>
@@ -542,17 +636,33 @@ function renderRecapTimeline() {
     `;
     recapTimelineList.appendChild(row);
   });
+
+  // Pause other videos and BGM when a recap video starts playing
+  const videos = recapTimelineList.querySelectorAll('video');
+  videos.forEach((vid) => {
+    vid.addEventListener('play', () => {
+      videos.forEach((other) => {
+        if (other !== vid && !other.paused) other.pause();
+      });
+      pauseBgmForVideo();
+    });
+  });
 }
 
 function openRecapModal() {
   renderRecapTimeline();
   recapModal.classList.add('open');
   recapModal.setAttribute('aria-hidden', 'false');
+  switchBgmTrack('recap');
 }
 
 function closeRecapModal() {
+  if (recapTimelineList) {
+    recapTimelineList.querySelectorAll('video').forEach((vid) => vid.pause());
+  }
   recapModal.classList.remove('open');
   recapModal.setAttribute('aria-hidden', 'true');
+  switchBgmTrack(APP_STATE.activeScene);
 }
 
 if (recapCloseX) recapCloseX.addEventListener('click', closeRecapModal);
@@ -902,33 +1012,102 @@ if (nyLetterBtn) {
 }
 
 /* ==========================================================================
-   10. BACKGROUND MUSIC (BGM) TOGGLE
+   10. MULTI-TRACK BACKGROUND MUSIC (BGM) ENGINE WITH AUTO-PLAY
    ========================================================================== */
-const BGM_CONFIG = { src: '', normalVolume: 0.5 };
+const BGM_TRACKS = {
+  christmas: 'audio/xmas.mp3',     // Jingle Bells (Piano)
+  newyear: 'audio/newyear.mp3',    // Silence Wang - 有點甜 (A Little Sweet)
+  recap: 'audio/recap.mp3',        // 我多喜欢你，你会知道
+  letter: 'audio/letter.mp3'       // yung kai - blue
+};
+
 const bgmAudio = new Audio();
 bgmAudio.loop = true;
-bgmAudio.volume = BGM_CONFIG.normalVolume;
-if (BGM_CONFIG.src) bgmAudio.src = BGM_CONFIG.src;
+bgmAudio.volume = 0.5;
 
 const bgmToggle = document.getElementById('bgmToggle');
 const bgmIcon = document.getElementById('bgmIcon');
-let isBgmPlaying = false;
+let isBgmEnabled = false;
+let currentTrackKey = '';
+let autoPlayBound = false;
+
+function setBgmUi(playing) {
+  isBgmEnabled = playing;
+  if (bgmIcon) bgmIcon.textContent = playing ? '🎵' : '🔇';
+}
+
+function switchBgmTrack(trackKey) {
+  const nextSrc = BGM_TRACKS[trackKey] ? BGM_TRACKS[trackKey].trim() : '';
+  if (!nextSrc) return;
+  if (currentTrackKey === trackKey && bgmAudio.src) return;
+
+  currentTrackKey = trackKey;
+  bgmAudio.src = nextSrc;
+  bgmAudio.load();
+
+  if (isBgmEnabled) {
+    bgmAudio.play().catch(() => {});
+  }
+}
+
+function startAutoPlayBgm() {
+  const targetKey = currentTrackKey || APP_STATE.activeScene;
+  const targetSrc = BGM_TRACKS[targetKey] ? BGM_TRACKS[targetKey].trim() : '';
+  if (!targetSrc) return;
+
+  if (!bgmAudio.src) {
+    currentTrackKey = targetKey;
+    bgmAudio.src = targetSrc;
+  }
+
+  bgmAudio.play().then(() => {
+    setBgmUi(true);
+  }).catch(() => {
+    // Browser blocked autoplay; start immediately on first tap anywhere
+    if (autoPlayBound) return;
+    autoPlayBound = true;
+
+    const unlockOnFirstTap = (e) => {
+      if (e.target && e.target.closest('#bgmToggle')) return;
+      initAudioContext();
+      bgmAudio.play().then(() => {
+        setBgmUi(true);
+      }).catch(() => {});
+      document.removeEventListener('pointerdown', unlockOnFirstTap);
+    };
+
+    document.addEventListener('pointerdown', unlockOnFirstTap, { once: true });
+  });
+}
+
+function pauseBgmForVideo() {
+  if (isBgmEnabled && !bgmAudio.paused) {
+    bgmAudio.pause();
+    setBgmUi(false);
+  }
+}
 
 if (bgmToggle) {
   bgmToggle.addEventListener('click', () => {
     initAudioContext();
-    if (!BGM_CONFIG.src || BGM_CONFIG.src.trim() === '') {
-      showToast('🎵 Built-in crystal chimes active! (Add MP3 to BGM_CONFIG.src if desired)');
+    const targetKey = currentTrackKey || APP_STATE.activeScene;
+    const targetSrc = BGM_TRACKS[targetKey] ? BGM_TRACKS[targetKey].trim() : '';
+
+    if (!targetSrc) {
+      showToast('🎵 Add MP3 files inside BGM_TRACKS to enable music!');
       return;
     }
-    if (isBgmPlaying) {
+
+    if (isBgmEnabled) {
       bgmAudio.pause();
-      isBgmPlaying = false;
-      bgmIcon.textContent = '🔇';
+      setBgmUi(false);
     } else {
+      if (!bgmAudio.src) {
+        currentTrackKey = targetKey;
+        bgmAudio.src = targetSrc;
+      }
       bgmAudio.play().then(() => {
-        isBgmPlaying = true;
-        bgmIcon.textContent = '🎵';
+        setBgmUi(true);
       }).catch(() => {});
     }
   });
@@ -943,6 +1122,7 @@ window.addEventListener('resize', () => {
 resizeCanvas();
 initParticles();
 initSceneFromUrl();
+startAutoPlayBgm();
 updateCountdowns();
 setInterval(updateCountdowns, 1000);
 requestAnimationFrame(renderCanvas);
