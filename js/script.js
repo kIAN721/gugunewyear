@@ -688,9 +688,25 @@ const XMAS_ORNAMENTS = [
 
 const XMAS_MAIN_LETTER = {
   badge: '🎁 Merry Christmas 2026',
-  title: 'To My Dearest GuGu ❤️',
-  body: `Merry Christmas, my love! 🎄✨\n\nAs you unwrap this gift under our little Christmas tree, I hope you can feel how much thought and love I poured into every corner of this space for you.\n\nThank you for being my safe harbor, my happiness, and my favorite person through every season of 2026. Rest well, stay warm, and get ready—because in just a few days on January 1st, we will look up at the 2027 midnight sky together!\n\nForever yours,\nOneOne ❤️`
+  title: 'Merry Christmas, 顾顾 ❤️',
+  body: `To dearest 顾顾,
+
+Merry Christmas, my precious. 🎄✨
+
+This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t🥹😭—so that’s why I made this. I hope you like it and can see all the effort I put into it.
+
+Thank you for being my safe place, my home, my only happiness, and my favourite person since we got to know each other🥺. Rest well, stay warm, and get ready for the coming New Year🤍.
+
+ဒီလိုနေ့တွေမှာ ဝမ်ဝမ်း တစ်ကယ် ကုကုနဲ့တူတူ ရှိချင်တာပါ။ ရန်ကုန်မှာရှိရင် ကုကုကတော့ လုံးဝ No ဆိုပြီး ငြင်းမယ်တောင်ထင် 🤣။ ဒါမဲ့လည်း ထိုးရင်ထိုးခံရပါစေ ခဏပဲဖြစ်ဖြစ် ရအောင်လာတွေ့မှာ သိတယ်မလား 🙄
+
+လက်ဆောင်လေးလည်း ပေးချင်—sweater ပါးပါးလေး လက်ဆောင်ပေးချင်တာ။ ပါးပါးလေးဆိုတော့လေ အရမ်းမပူပဲ ပေါ့ပေါ့ပါးပါးနဲ့ ဝတ်လို့ရတာလေးပေါ့။ ကုကုက တစ်ခါတစ်လေ အေးတတ်တော့လေ ဖက်ထားလို့လည်းမရတော့ကျ ရတဲ့နည်းလေးနဲ့ အနွေးဓာတ်လေး ပေးချင်တာပေါ့ ဟီးဟီးးး။ ဒီလိုနေ့လေးမှာ ပေးရရင် အရမ်း special ဖြစ်မှာပဲ 😭။ ကုကုကတော့ မယုံပေမဲ့ ကုကုက အမြဲ ဝမ်ဝမ်းစိတ်ထဲမှာ ရှိတယ်နော် 🥺။ ကဲကဲ စာရှည်သွားပါပြီ။
+
+Once again, “Merry Christmas ပါ ကုကုလေးရေ” ❤️
+
+Forever yours,
+OneOne`
 };
+
 
 const XMAS_STATE = { litCount: 0, giftOpened: false };
 
