@@ -1288,34 +1288,55 @@ body[data-scene="newyear"] .switcher-pill {
 }
 
 /* ==========================================================================
-   MOBILE TAP & GLITCH FIXES
+   MOBILE TOUCH & HITBOX FIXES
    ========================================================================== */
 button, a {
   touch-action: manipulation;
 }
 
-/* Stop New Year buttons from dodging taps on mobile */
-.ny-letter-reveal .gift-box-btn {
-  animation: none;
-}
-
-/* Make Recap Prev / Next bigger, clearer, and always on top */
-.recap-controls {
-  position: relative;
-  z-index: 10;
-  padding-top: 4px;
-}
-
-.recap-nav-btn {
-  min-width: 82px;
-  min-height: 42px;
-  padding: 10px 16px;
-  font-size: 0.86rem;
-  touch-action: manipulation;
-}
-
-/* Let taps pass through the thought card so tapping anywhere launches a firework */
-.thought-card {
+/* 1. Make Christmas / New Year tabs much easier to tap */
+.switcher-pill,
+.switch-tab span {
   pointer-events: none;
 }
 
+.switch-tab {
+  min-height: 40px;
+  padding: 8px 16px !important;
+}
+
+/* 2. Fix Unsaid Thoughts button (stop bouncing + lift away from bottom edge) */
+.ny-constellation-stage {
+  padding-bottom: 64px !important;
+}
+
+.ny-letter-reveal .gift-box-btn {
+  animation: none !important;
+  min-height: 42px;
+  padding: 10px 16px !important;
+}
+
+.ny-letter-reveal .gift-box-btn span {
+  pointer-events: none;
+}
+
+/* 3. Fix Recap Next / Prev buttons (bigger hitbox + above media layer) */
+.recap-controls {
+  position: relative;
+  z-index: 25;
+  padding-bottom: 6px;
+}
+
+.recap-nav-btn {
+  min-width: 92px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  position: relative;
+  z-index: 26;
+}
+
+/* 4. Let taps pass through Unsaid Thought card */
+.thought-card {
+  pointer-events: none;
+}
