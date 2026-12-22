@@ -1286,3 +1286,36 @@ body[data-scene="newyear"] .switcher-pill {
     font-size: 0.76rem;
   }
 }
+
+/* ==========================================================================
+   MOBILE TAP & GLITCH FIXES
+   ========================================================================== */
+button, a {
+  touch-action: manipulation;
+}
+
+/* Stop New Year buttons from dodging taps on mobile */
+.ny-letter-reveal .gift-box-btn {
+  animation: none;
+}
+
+/* Make Recap Prev / Next bigger, clearer, and always on top */
+.recap-controls {
+  position: relative;
+  z-index: 10;
+  padding-top: 4px;
+}
+
+.recap-nav-btn {
+  min-width: 82px;
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  touch-action: manipulation;
+}
+
+/* Let taps pass through the thought card so tapping anywhere launches a firework */
+.thought-card {
+  pointer-events: none;
+}
+
