@@ -1,19 +1,17 @@
 /* ==========================================================================
-   1. CSS VARIABLES & THEME PALETTES (Lucky Crimson, Peach-Gold & Starlight)
+   GUGUNEWYEAR - CLEAN GLASSMORPHISM + 18-GRID RECAP + MOBILE TOUCH FIXES
    ========================================================================== */
 :root {
-  --font-serif: 'Cormorant Garamond', 'Padauk', serif;
-  --font-sans: 'Plus Jakarta Sans', 'Padauk', sans-serif;
-
-  --crimson-primary: #EF4444;
-  --crimson-deep: #DC2626;
-  --peach-light: #FEF2F2;
-  --gold-warm: #FFFBEB;
-  --gold-accent: #F59E0B;
-  --gold-glow: #FDE68A;
-  --border-soft: rgba(254, 202, 202, 0.35);
-
-  --spring-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg-xmas: radial-gradient(circle at top, #1b3b2f 0%, #0b1b18 55%, #060d0c 100%);
+  --bg-ny: radial-gradient(circle at top, #1e1b4b 0%, #0f1029 55%, #050612 100%);
+  --glass-bg: rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --gold: #fde68a;
+  --gold-strong: #f59e0b;
+  --rose: #fda4af;
+  --text-main: #fffbeb;
+  --text-muted: rgba(255, 251, 235, 0.78);
 }
 
 * {
@@ -25,1318 +23,868 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   overflow: hidden;
-  font-family: var(--font-sans);
-  color: var(--peach-light);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pyidaungsu", sans-serif;
+  color: var(--text-main);
+  background: var(--bg-xmas);
+  transition: background 0.6s ease;
   user-select: none;
-  background-color: #0d060a;
 }
 
-body {
-  position: relative;
-  transition: background 0.9s var(--spring-easing);
-}
-
-/* Part 1: Cozy Crimson-Pine Winter Night */
-body[data-scene="christmas"] {
-  background: radial-gradient(circle at 50% 18%, #3b0d16 0%, #1a0910 52%, #090408 100%);
-}
-
-/* Part 2: Deep Ocean Starlight Sky */
 body[data-scene="newyear"] {
-  background: radial-gradient(circle at 50% 15%, #17153B 0%, #0B0B1E 55%, #05050F 100%);
+  background: var(--bg-ny);
+}
+
+button, a {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .is-hidden {
   display: none !important;
 }
 
-/* ==========================================================================
-   2. FULLSCREEN CANVAS & SUNRISE OVERLAY
-   ========================================================================== */
+/* Ambient Canvas & Sunrise */
 #skyCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
 }
 
 .sunrise-overlay {
   position: fixed;
   inset: 0;
-  z-index: 2;
-  pointer-events: none;
+  background: linear-gradient(to top, rgba(251, 146, 60, 0.32), rgba(253, 224, 71, 0.12), transparent 65%);
   opacity: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(23, 21, 59, 0.2) 0%,
-    rgba(239, 68, 68, 0.28) 45%,
-    rgba(254, 242, 242, 0.85) 82%,
-    #FFFBEB 100%
-  );
-  transition: opacity 2.5s ease-in-out;
+  pointer-events: none;
+  transition: opacity 1.8s ease;
+  z-index: 1;
 }
 
 .sunrise-overlay.visible {
   opacity: 1;
 }
 
-/* ==========================================================================
-   3. TOP NAVIGATION & GPU-SMOOTH CHAPTER SWITCHER
-   ========================================================================== */
-.top-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 251, 235, 0.1);
-  border: 1px solid var(--border-soft);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--peach-light);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.25s var(--spring-easing), background 0.25s ease;
-}
-
-.nav-btn:hover {
-  background: rgba(255, 251, 235, 0.18);
-  transform: translateY(-1px);
-}
-
-.nav-btn:active {
-  transform: scale(0.95);
-}
-
-.chapter-switcher {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(15, 8, 14, 0.65);
-  border: 1px solid var(--border-soft);
+/* Glass Card Base */
+.glass-card {
+  background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
 }
 
-.switcher-pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: calc(50% - 4px);
+/* ==========================================================================
+   TOP BAR & SCENE SWITCHER (RELIABLE MOBILE TOUCH)
+   ========================================================================== */
+.top-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+  gap: 10px;
+}
+
+.scene-switcher {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--crimson-primary) 0%, var(--crimson-deep) 100%);
-  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.45);
-  transform: translate3d(0%, 0, 0);
-  transition: transform 0.5s var(--spring-easing), background 0.5s ease;
-  will-change: transform;
-  z-index: 0;
-}
-
-body[data-scene="newyear"] .switcher-pill {
-  transform: translate3d(100%, 0, 0);
-  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+  padding: 4px;
+  backdrop-filter: blur(12px);
 }
 
 .switch-tab {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 16px;
-  border: none;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
   background: transparent;
-  color: rgba(254, 242, 242, 0.68);
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: color 0.35s ease;
-  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.switch-tab span {
+  pointer-events: none;
 }
 
 .switch-tab.active {
-  color: #FFFBEB;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.bgm-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
 }
 
 /* ==========================================================================
-   4. SCENE VIEWPORT & SMOOTH CROSS-DISSOLVE PANELS
+   SCENES & HEADER COUNTDOWN
    ========================================================================== */
-.stage-viewport {
+.scene {
   position: relative;
   z-index: 10;
-  width: 100%;
-  height: 100%;
-  max-width: 860px;
+  display: none;
+  flex-direction: column;
+  height: calc(100dvh - 68px);
+  padding: 6px 16px max(18px, env(safe-area-inset-bottom));
+  gap: 12px;
+  max-width: 460px;
   margin: 0 auto;
-  padding: 68px 16px 24px;
+}
+
+.scene.active {
   display: flex;
-  flex-direction: column;
 }
 
-.scene-panel {
-  position: absolute;
-  inset: 68px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: none;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(0, 14px, 0) scale(0.985);
-  transition:
-    opacity 0.55s var(--spring-easing),
-    transform 0.55s var(--spring-easing),
-    visibility 0.55s;
-  will-change: opacity, transform;
-}
-
-.scene-panel::-webkit-scrollbar {
-  display: none;
-}
-
-.scene-panel.active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-/* ==========================================================================
-   5. GLASS HEADER & COUNTDOWN CARDS
-   ========================================================================== */
-.glass-header-card {
-  width: 100%;
-  max-width: 480px;
-  padding: 16px 20px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, rgba(254, 242, 242, 0.12) 0%, rgba(255, 251, 235, 0.05) 100%);
-  border: 1px solid var(--border-soft);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.header-card {
+  padding: 14px 16px;
   text-align: center;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
-  transition: padding 0.4s var(--spring-easing), margin 0.4s var(--spring-easing);
-  flex-shrink: 0;
+  transition: all 0.35s ease;
 }
 
-.glass-header-card.compact {
-  padding: 10px 16px;
-  margin-bottom: 4px;
+.header-card.compact {
+  padding: 10px 14px;
 }
 
-.glass-header-card.compact .scene-subtitle,
-.glass-header-card.compact .countdown-grid {
+.header-card.compact .countdown-grid {
   display: none;
 }
 
-.glass-header-card.compact .scene-title {
-  font-size: 1.2rem;
-  margin-bottom: 0;
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
 }
 
-.glass-header-card.compact .badge-row {
-  margin-bottom: 4px;
-}
-
-.badge-row {
+.pill-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px 4px 8px;
+  gap: 4px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(239, 68, 68, 0.18);
-  border: 1px solid rgba(254, 202, 202, 0.3);
-  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
-.secret-dev-trigger {
-  background: none;
-  border: none;
+.gold-badge {
+  background: rgba(253, 230, 138, 0.18);
+  border-color: rgba(253, 230, 138, 0.4);
+  color: var(--gold);
+}
+
+.dev-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
   font-size: 0.95rem;
-  cursor: pointer;
-  line-height: 1;
-  padding: 2px;
-  transition: transform 0.2s ease;
-}
-
-.secret-dev-trigger:active {
-  transform: scale(1.3);
-}
-
-.season-tag {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--gold-glow);
+  display: grid;
+  place-items: center;
 }
 
 .scene-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--gold-warm);
-  letter-spacing: 0.01em;
-  margin-bottom: 4px;
-}
-
-.scene-subtitle {
-  font-size: 0.82rem;
-  color: rgba(254, 242, 242, 0.78);
-  line-height: 1.45;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
 }
 
 .countdown-grid {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 16px;
-  background: rgba(10, 5, 10, 0.42);
-  border: 1px solid rgba(254, 202, 202, 0.2);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
 }
 
-.time-box {
+.cd-box {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 8px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 44px;
 }
 
-.time-box span {
-  font-family: var(--font-sans);
-  font-size: 1.15rem;
+.cd-box span {
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #FFFBEB;
-  font-variant-numeric: tabular-nums;
+  color: var(--gold);
 }
 
-.time-box small {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: rgba(254, 202, 202, 0.75);
-}
-
-.time-colon {
-  font-weight: 700;
-  color: var(--gold-glow);
-  opacity: 0.7;
-  transform: translateY(-4px);
+.cd-box small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
 }
 
 /* ==========================================================================
-   6. INTERACTIVE STAGE AREA & TOAST NOTIFICATION
+   CHRISTMAS STAGES (SNOWGLOBE & 7 ORNAMENTS)
    ========================================================================== */
-.interactive-stage {
-  position: relative;
+.xmas-stage {
+  display: none;
   flex: 1;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 10px;
-}
-
-.toast-msg {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translate3d(-50%, 20px, 0);
-  z-index: 120;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(20, 10, 18, 0.9);
-  border: 1px solid var(--gold-glow);
-  color: var(--gold-warm);
-  font-size: 0.82rem;
-  font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s var(--spring-easing);
-}
-
-.toast-msg.show {
-  opacity: 1;
-  transform: translate3d(-50%, 0, 0);
-}
-
-/* ==========================================================================
-   7. PART 1 CHRISTMAS 3-STAGE JOURNEY (SNOWGLOBE -> TREE -> GIFT)
-   ========================================================================== */
-.xmas-substage {
-  position: absolute;
-  inset: 0;
-  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(0, 16px, 0) scale(0.95);
-  transition:
-    opacity 0.55s var(--spring-easing),
-    transform 0.55s var(--spring-easing),
-    visibility 0.55s;
+  gap: 14px;
+  min-height: 0;
 }
 
-.xmas-substage.active {
-  position: relative;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0) scale(1);
-  padding: 8px 0 28px;
+.xmas-stage.active {
+  display: flex;
 }
 
-.snowglobe-wrapper {
+.snowglobe-btn {
+  background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-  cursor: pointer;
-  transition: transform 0.4s var(--spring-easing);
+  transition: transform 0.45s ease;
 }
 
-.snowglobe-wrapper:hover {
-  transform: translateY(-4px) scale(1.02);
+.snowglobe-btn.shake {
+  animation: globeShake 0.45s ease;
 }
 
-.snowglobe-wrapper.shake {
-  animation: globeShake 0.65s ease-in-out;
-}
-
-.snowglobe-wrapper.zoom-into-tree {
-  transform: scale(1.45);
+.snowglobe-btn.zoom-into-tree {
+  transform: scale(1.25);
   opacity: 0;
-  transition: transform 0.65s var(--spring-easing), opacity 0.55s ease;
 }
 
 @keyframes globeShake {
   0%, 100% { transform: rotate(0deg); }
-  20% { transform: rotate(-9deg) translateX(-6px); }
-  40% { transform: rotate(9deg) translateX(6px); }
-  60% { transform: rotate(-6deg) translateX(-4px); }
-  80% { transform: rotate(5deg) translateX(3px); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
 }
 
-.snowglobe-glass {
+.globe-glass {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08) 65%, rgba(16, 185, 129, 0.18));
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.2), 0 18px 40px rgba(0, 0, 0, 0.4);
   position: relative;
-  width: 196px;
-  height: 196px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, rgba(255, 251, 235, 0.25), rgba(23, 37, 84, 0.35) 65%, rgba(15, 23, 42, 0.7) 100%);
-  border: 2px solid rgba(254, 242, 242, 0.55);
-  box-shadow:
-    inset 0 0 28px rgba(253, 230, 138, 0.3),
-    0 14px 36px rgba(0, 0, 0, 0.45),
-    0 0 32px rgba(239, 68, 68, 0.22);
   overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  display: grid;
+  place-items: center;
 }
 
-.globe-shine {
-  position: absolute;
-  top: 14px;
-  left: 24px;
-  width: 56px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.32);
-  transform: rotate(-28deg);
-  pointer-events: none;
-}
-
-.globe-mini-tree {
-  width: 118px;
-  height: 136px;
-  margin-bottom: 14px;
-  z-index: 2;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
-}
-
-.globe-snow-floor {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 24px;
-  background: linear-gradient(180deg, #FFFBEB 0%, #E2E8F0 100%);
-  border-radius: 50% 50% 0 0;
-  z-index: 3;
+.globe-tree-icon {
+  font-size: 5.5rem;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
 }
 
 .globe-inner-snow {
   position: absolute;
   inset: 0;
-  z-index: 4;
   pointer-events: none;
 }
 
 .globe-flake {
   position: absolute;
+  top: -10px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #FFFBEB;
-  opacity: 0.85;
-  animation: globeFlakeFall 3.2s linear infinite;
+  background: #fff;
+  opacity: 0.8;
+  animation: innerSnowFall linear infinite;
 }
 
-@keyframes globeFlakeFall {
-  0% { transform: translateY(-10px) translateX(0); opacity: 0; }
-  20% { opacity: 0.95; }
-  100% { transform: translateY(185px) translateX(12px); opacity: 0.2; }
+@keyframes innerSnowFall {
+  to { transform: translateY(220px); opacity: 0.2; }
 }
 
-.snowglobe-base {
-  width: 154px;
-  height: 40px;
-  margin-top: -10px;
-  z-index: 5;
-  border-radius: 12px 12px 20px 20px;
-  background: linear-gradient(180deg, #78350F 0%, #451A03 100%);
-  border: 1px solid rgba(253, 230, 138, 0.45);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  display: grid;
-  place-items: center;
-}
-
-.globe-plaque {
-  padding: 3px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
-  color: #451A03;
-  font-size: 0.7rem;
+.globe-base {
+  margin-top: -14px;
+  padding: 10px 32px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #991b1b, #dc2626);
+  border: 1px solid rgba(253, 230, 138, 0.5);
+  color: var(--gold);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
 }
 
-.stage-hint-pill {
-  margin-top: 14px;
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: rgba(15, 8, 14, 0.65);
-  border: 1px solid var(--border-soft);
-  font-size: 0.8rem;
-  color: var(--gold-glow);
+.stage-hint, .progress-text {
+  font-size: 0.86rem;
+  color: var(--text-muted);
   text-align: center;
 }
 
-.tree-progress-bar {
+.tree-topbar, .ny-progress-row {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(15, 8, 14, 0.6);
-  border: 1px solid var(--border-soft);
-  font-size: 0.78rem;
-  color: var(--gold-glow);
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.mini-reset-btn {
-  padding: 3px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(254, 202, 202, 0.35);
-  background: rgba(255, 251, 235, 0.1);
-  color: var(--peach-light);
-  font-size: 0.72rem;
-  cursor: pointer;
-}
-
-.tree-scene-container {
+.tree-canvas-wrap, .constellation-wrap {
   position: relative;
-  width: min(260px, 72vw);
-  height: min(300px, 48vh);
-  min-height: 240px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1 / 1;
+  margin: auto;
 }
 
-.main-xmas-tree {
+.xmas-tree-svg, .constellation-svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.5));
 }
 
-.ornaments-layer {
+.ornaments-layer, .stars-layer {
   position: absolute;
   inset: 0;
-  pointer-events: none;
 }
 
-.ornament-node {
+.ornament-node, .star-node {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1.5px solid rgba(253, 230, 138, 0.55);
-  background: radial-gradient(circle at 30% 30%, #475569, #1E293B);
-  color: rgba(255, 251, 235, 0.6);
-  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 0.85rem;
   font-weight: 700;
   display: grid;
   place-items: center;
-  cursor: pointer;
-  pointer-events: none;
-  transition: transform 0.3s var(--spring-easing), box-shadow 0.3s ease, background 0.3s ease;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
-#xmasStageTree.active .ornament-node {
-  pointer-events: auto;
+.ornament-node.next-up, .star-node.next-up {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(253, 230, 138, 0.75);
+  animation: gentlePulse 1.5s infinite;
+}
+
+.ornament-node.lit, .star-node.connected {
+  background: linear-gradient(135deg, #f59e0b, #fde68a);
+  color: #111827;
+  border-color: #fff;
+  box-shadow: 0 0 18px rgba(253, 230, 138, 0.85);
 }
 
 .ornament-node.is-star-topper {
   width: 44px;
   height: 44px;
-  font-size: 1.25rem;
-}
-
-.ornament-node.next-up {
-  background: radial-gradient(circle at 30% 30%, #FCA5A5, #EF4444);
-  color: #FFFBEB;
-  border-color: #FDE68A;
-  box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), 0 0 30px rgba(245, 158, 11, 0.5);
-  animation: ornamentPulse 1.5s infinite ease-in-out;
-}
-
-.ornament-node.lit {
-  background: radial-gradient(circle at 30% 30%, #FFFBEB, #F59E0B);
-  color: #451A03;
-  border-color: #FFFBEB;
-  box-shadow: 0 0 20px rgba(253, 230, 138, 0.95);
-}
-
-@keyframes ornamentPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.18); }
-}
-
-.under-tree-gift {
-  margin-top: 8px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(0, 10px, 0) scale(0.9);
-  transition: opacity 0.55s var(--spring-easing), transform 0.55s var(--spring-easing), visibility 0.55s;
-}
-
-#xmasStageTree.active .under-tree-gift.unlocked {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-.gift-box-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  border: 1.5px solid #FDE68A;
-  background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
-  color: #FFFBEB;
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 8px 26px rgba(239, 68, 68, 0.6), 0 0 24px rgba(253, 230, 138, 0.45);
-  animation: giftBounce 1.8s infinite ease-in-out;
-}
-
-@keyframes giftBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-.gift-box-emoji {
   font-size: 1.2rem;
 }
 
-/* ==========================================================================
-   8. MAIN HOLIDAY LETTER MODAL
-   ========================================================================== */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: rgba(8, 4, 10, 0.78);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+@keyframes gentlePulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+.gift-reveal-wrap {
+  width: 100%;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 14px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
 }
 
-.modal-backdrop.open {
+.gift-reveal-wrap.unlocked {
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0);
 }
 
-.glass-modal {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  border-radius: 26px;
-  padding: 24px 22px;
-  background: linear-gradient(160deg, rgba(45, 14, 24, 0.94) 0%, rgba(20, 9, 18, 0.96) 100%);
-  border: 1px solid rgba(253, 230, 138, 0.45);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(239, 68, 68, 0.2);
-  text-align: left;
-  transform: translate3d(0, 18px, 0) scale(0.95);
-  transition: transform 0.4s var(--spring-easing);
+/* ==========================================================================
+   NEW YEAR CONSTELLATION & ACTION BUTTONS (FIXED FOR MOBILE TAPS)
+   ========================================================================== */
+.ny-constellation-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  gap: 8px;
 }
 
-.modal-backdrop.open .glass-modal {
-  transform: translate3d(0, 0, 0) scale(1);
+.constellation-path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(253, 230, 138, 0.8));
 }
 
-.modal-badge {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 10px;
-  padding: 4px 12px;
+.heart-fill {
+  fill: rgba(253, 164, 175, 0);
+  transition: fill 1.2s ease;
+}
+
+.heart-fill.complete {
+  fill: rgba(253, 164, 175, 0.16);
+}
+
+.ny-actions-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.ny-actions-wrap.unlocked {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.full-width-btn {
+  grid-column: 1 / -1;
+}
+
+/* Unified Pill Buttons (Inspired by guguhome clean buttons) */
+.action-pill-btn {
+  min-height: 46px;
+  padding: 10px 16px;
   border-radius: 999px;
-  background: rgba(245, 158, 11, 0.2);
-  border: 1px solid rgba(253, 230, 138, 0.4);
-  color: var(--gold-glow);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  text-align: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.15s ease, background 0.2s ease;
 }
 
-.modal-title {
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  color: var(--gold-warm);
-  margin-bottom: 12px;
-  text-align: center;
+.action-pill-btn span {
+  pointer-events: none;
 }
 
-.modal-close-x {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 32px;
-  height: 32px;
+.action-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.action-pill-btn.primary-glow {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  border-color: rgba(253, 230, 138, 0.6);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+}
+
+.mini-pill-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.circle-icon-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(254, 202, 202, 0.3);
-  background: rgba(255, 251, 235, 0.08);
-  color: var(--peach-light);
-  cursor: pointer;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1rem;
   display: grid;
   place-items: center;
 }
 
-.letter-scroll-body {
-  max-height: 260px;
-  overflow-y: auto;
-  padding-right: 6px;
-  margin-bottom: 18px;
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--peach-light);
-  white-space: pre-line;
+/* ==========================================================================
+   MODALS & LETTER MODAL
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 6, 18, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
 
-.primary-glow-btn {
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.letter-modal-card {
   width: 100%;
-  padding: 11px 20px;
-  border-radius: 999px;
-  border: 1px solid var(--gold-glow);
-  background: linear-gradient(135deg, var(--crimson-primary) 0%, var(--crimson-deep) 100%);
-  color: #FFFBEB;
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
-  transition: transform 0.2s ease;
+  max-width: 420px;
+  max-height: 84dvh;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.primary-glow-btn:active {
-  transform: scale(0.97);
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.letter-body {
+  flex: 1;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  padding-right: 4px;
 }
 
 /* ==========================================================================
-   8B. 2026 RECAP: NO-SCROLL GLASS CARD + TAP-TO-ZOOM LIGHTBOX
+   2026 RECAP: 18-MEMORY GRID + GUGUHOME-STYLE ZOOM VIEW
    ========================================================================== */
-.recap-glass-card {
+.recap-grid-panel {
+  width: 100%;
   max-width: 440px;
-  height: calc(100dvh - 28px);
-  max-height: 670px;
-  padding: 14px 16px 16px;
-  background: linear-gradient(160deg, rgba(23, 21, 59, 0.94) 0%, rgba(11, 11, 30, 0.97) 100%);
+  height: 86dvh;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 10px;
-  overflow: hidden; /* Strictly no vertical scroll */
 }
 
-.recap-top {
+.recap-grid-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.recap-grid-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.recap-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.recap-thumb-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  color: var(--text-main);
+  transition: transform 0.15s ease;
+}
+
+.recap-thumb-card:active {
+  transform: scale(0.96);
+}
+
+.recap-thumb-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.recap-thumb-media img,
+.recap-thumb-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+}
+
+.recap-thumb-title {
+  padding: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Zoom Detail View with guguhome-style floating circular < > arrows */
+.recap-detail-panel {
+  width: 100%;
+  max-width: 440px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-shrink: 0;
+  justify-content: center;
 }
 
-.recap-counter-badge {
-  margin: 0;
+.recap-detail-shell {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.recap-date-pill {
-  font-size: 0.78rem;
+.recap-detail-card {
+  width: 100%;
+  max-height: 86dvh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recap-arrow-btn {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 35;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111827;
+  font-size: 1.6rem;
+  line-height: 1;
   font-weight: 600;
-  color: rgba(254, 242, 242, 0.8);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
-.recap-close-inline {
-  position: static;
-  flex-shrink: 0;
+.recap-arrow-btn:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.recap-arrow-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.arrow-left {
+  left: -10px;
+}
+
+.arrow-right {
+  right: -10px;
 }
 
 .recap-media-frame {
-  position: relative;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 46dvh;
-  background: rgba(5, 5, 15, 0.55);
-  border: 1px solid rgba(253, 230, 138, 0.22);
+  height: 44dvh;
+  max-height: 360px;
   border-radius: 18px;
+  background: rgba(0, 0, 0, 0.35);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.recap-media {
+.recap-media-frame img,
+.recap-media-frame video {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
 
-#recapImg {
-  cursor: zoom-in;
-}
-
-.zoom-hint {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  font-size: 0.7rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(11, 11, 30, 0.72);
-  border: 1px solid rgba(253, 230, 138, 0.28);
-  color: var(--gold-glow);
-  pointer-events: none;
-  backdrop-filter: blur(6px);
-}
-
-.recap-info {
-  flex-shrink: 0;
+.recap-text-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   text-align: center;
-  padding: 2px 4px;
+  padding: 2px 6px;
+}
+
+.recap-date-pill {
+  align-self: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(253, 230, 138, 0.14);
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .recap-title {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--gold-warm);
-  margin-bottom: 4px;
+  margin-top: 2px;
 }
 
 .recap-caption {
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: rgba(254, 242, 242, 0.86);
-}
-
-.recap-controls {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.recap-nav-btn {
-  border: 1px solid rgba(253, 230, 138, 0.35);
-  background: rgba(255, 251, 235, 0.1);
-  color: var(--gold-warm);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.recap-nav-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .recap-progress-track {
-  flex: 1;
-  height: 4px;
-  background: rgba(255, 251, 235, 0.16);
+  width: 100%;
+  height: 5px;
   border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
   overflow: hidden;
 }
 
 .recap-progress-bar {
   height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #FDE68A, #EF4444);
+  width: 5%;
+  background: linear-gradient(90deg, #f59e0b, #fde68a);
   transition: width 0.25s ease;
 }
 
-/* Fullscreen Tap-to-Zoom Lightbox */
-.lightbox-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(5, 5, 14, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.lightbox-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.lightbox-img {
-  max-width: 96vw;
-  max-height: 90dvh;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(253, 230, 138, 0.4);
-  background: rgba(15, 8, 20, 0.7);
-  color: #FFFBEB;
-  font-size: 1.25rem;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-
 /* ==========================================================================
-   8C. UNSAID THOUGHTS FIREWORK OVERLAY
+   UNSAID THOUGHTS FIREWORK OVERLAY
    ========================================================================== */
-.thoughts-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: radial-gradient(circle at bottom, #17153B 0%, #070818 65%, #02030A 100%);
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.35s ease;
+.thoughts-backdrop {
+  background: #050612;
+  padding: 0;
 }
 
-.thoughts-overlay.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-#fwCanvas {
+.fw-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  z-index: 1;
 }
 
-.thoughts-ui {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100dvh;
-  max-width: 460px;
-  margin: 0 auto;
-  padding: 16px 18px 24px;
+.thoughts-topbar {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  pointer-events: none;
-}
-
-.thoughts-top,
-.thoughts-bottom {
-  pointer-events: auto;
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.thoughts-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0 8px;
 }
 
 .thoughts-prompt {
-  font-size: 0.92rem;
-  color: rgba(253, 230, 138, 0.88);
-  line-height: 1.6;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+  font-size: 0.95rem;
+  color: var(--gold);
+  text-align: center;
+  padding: 0 24px;
 }
 
 .thought-card {
-  pointer-events: auto;
-  width: 100%;
-  background: rgba(17, 15, 42, 0.78);
-  border: 1px solid rgba(253, 230, 138, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 22px;
-  padding: 22px 20px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
-  animation: thoughtPop 0.45s var(--spring-easing);
-}
-
-.thought-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-glow);
-  margin-bottom: 10px;
-}
-
-.thought-text {
-  font-size: 0.96rem;
-  line-height: 1.75;
-  color: var(--peach-light);
-  white-space: pre-line;
-}
-
-@keyframes thoughtPop {
-  from { opacity: 0; transform: scale(0.92) translateY(10px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-/* ==========================================================================
-   9. PART 2 NEW YEAR 7-STAR SYMMETRICAL HEART CONSTELLATION
-   ========================================================================== */
-.ny-constellation-stage {
   position: relative;
-  width: 100%;
+  z-index: 5;
+  pointer-events: none;
+  width: min(88%, 380px);
+  padding: 20px;
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 6px 0 28px;
+  gap: 10px;
+  animation: fadeUpCard 0.35s ease;
 }
 
-.ny-progress-bar {
-  margin-bottom: 10px;
+@keyframes fadeUpCard {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.constellation-map {
-  position: relative;
-  width: min(330px, 86vw);
-  height: min(320px, 50vh);
-  min-height: 255px;
-  border-radius: 28px;
-  background: radial-gradient(circle at 50% 35%, rgba(30, 27, 75, 0.55) 0%, rgba(10, 10, 28, 0.78) 100%);
-  border: 1px solid rgba(253, 230, 138, 0.28);
-  box-shadow:
-    inset 0 0 40px rgba(245, 158, 11, 0.12),
-    0 16px 40px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
+.thought-text {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #fff;
 }
 
-.constellation-svg {
+.thoughts-bottombar {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.heart-polygon-fill {
-  fill: url(#heartFillGlow);
-  opacity: 0;
-  transition: opacity 1.2s ease;
-}
-
-.heart-polygon-fill.complete {
-  opacity: 1;
-}
-
-.constellation-path {
-  fill: none;
-  stroke: url(#heartLineGrad);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.85));
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
-  animation: drawStarLine 0.75s forwards ease-out;
-}
-
-@keyframes drawStarLine {
-  to { stroke-dashoffset: 0; }
-}
-
-.stars-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.star-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(253, 230, 138, 0.45);
-  background: radial-gradient(circle, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-  color: rgba(253, 230, 138, 0.65);
-  font-size: 0.74rem;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  pointer-events: none;
-  transition: transform 0.3s var(--spring-easing), box-shadow 0.3s ease, background 0.3s ease;
-}
-
-#sceneNewYear.active .star-node {
-  pointer-events: auto;
-}
-
-.star-node.is-core-star {
-  width: 38px;
-  height: 38px;
-  font-size: 1rem;
-}
-
-.star-node.next-up {
-  background: radial-gradient(circle, #FFFBEB 0%, #F59E0B 75%);
-  color: #451A03;
-  border-color: #FFFBEB;
-  box-shadow: 0 0 18px rgba(253, 230, 138, 0.95), 0 0 34px rgba(239, 68, 68, 0.6);
-  animation: ornamentPulse 1.5s infinite ease-in-out;
-}
-
-.star-node.connected {
-  background: radial-gradient(circle, #FEF2F2 0%, #EF4444 80%);
-  color: #FFFBEB;
-  border-color: #FDE68A;
-  box-shadow: 0 0 16px rgba(239, 68, 68, 0.85), 0 0 26px rgba(253, 230, 138, 0.65);
-}
-
-/* Finale Action Buttons positioned cleanly BELOW the sky map */
-.ny-letter-reveal {
-  margin-top: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(0, 10px, 0) scale(0.9);
-  transition: opacity 0.55s var(--spring-easing), transform 0.55s var(--spring-easing), visibility 0.55s;
-}
-
-#sceneNewYear.active .ny-letter-reveal.unlocked {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-.ny-recap-btn {
-  background: linear-gradient(135deg, #6366F1 0%, #EC4899 100%);
-  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45), 0 0 20px rgba(253, 230, 138, 0.35);
-  white-space: nowrap;
-}
-
-.ny-letter-btn {
-  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-  white-space: nowrap;
-}
-
-.ny-thoughts-btn {
-  background: linear-gradient(135deg, #7C3AED 0%, #F59E0B 100%);
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45), 0 0 20px rgba(253, 230, 138, 0.35);
-  white-space: nowrap;
-}
-
-.ocean-horizon {
-  position: absolute;
-  bottom: 0;
+  bottom: max(22px, env(safe-area-inset-bottom));
   left: 0;
   right: 0;
-  height: 26px;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(14, 116, 144, 0.28) 50%, rgba(15, 23, 42, 0.85) 100%);
-  border-top: 1px solid rgba(253, 230, 138, 0.18);
+  z-index: 10;
   display: flex;
-  align-items: center;
   justify-content: center;
-  z-index: 3;
+}
+
+/* Toast Notification */
+.toast-msg {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translate(-50%, 20px);
+  z-index: 100;
+  background: rgba(17, 24, 39, 0.92);
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  opacity: 0;
   pointer-events: none;
+  transition: all 0.25s ease;
+  max-width: 90%;
+  text-align: center;
 }
 
-.horizon-caption {
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(253, 230, 138, 0.72);
-}
-
-@media (max-width: 480px) {
-  .top-nav {
-    padding: 10px 12px;
-  }
-  .nav-btn span {
-    display: none;
-  }
-  .switch-tab {
-    padding: 6px 12px;
-    font-size: 0.78rem;
-  }
-  .glass-header-card {
-    padding: 14px 14px;
-  }
-  .gift-box-btn {
-    padding: 8px 13px;
-    font-size: 0.76rem;
-  }
-}
-
-/* ==========================================================================
-   MOBILE TOUCH & HITBOX FIXES
-   ========================================================================== */
-button, a {
-  touch-action: manipulation;
-}
-
-/* 1. Make Christmas / New Year tabs much easier to tap */
-.switcher-pill,
-.switch-tab span {
-  pointer-events: none;
-}
-
-.switch-tab {
-  min-height: 40px;
-  padding: 8px 16px !important;
-}
-
-/* 2. Fix Unsaid Thoughts button (stop bouncing + lift away from bottom edge) */
-.ny-constellation-stage {
-  padding-bottom: 64px !important;
-}
-
-.ny-letter-reveal .gift-box-btn {
-  animation: none !important;
-  min-height: 42px;
-  padding: 10px 16px !important;
-}
-
-.ny-letter-reveal .gift-box-btn span {
-  pointer-events: none;
-}
-
-/* 3. Fix Recap Next / Prev buttons (bigger hitbox + above media layer) */
-.recap-controls {
-  position: relative;
-  z-index: 25;
-  padding-bottom: 6px;
-}
-
-.recap-nav-btn {
-  min-width: 92px;
-  min-height: 44px;
-  padding: 10px 16px;
-  font-size: 0.88rem;
-  position: relative;
-  z-index: 26;
-}
-
-/* 4. Let taps pass through Unsaid Thought card */
-.thought-card {
-  pointer-events: none;
+.toast-msg.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
