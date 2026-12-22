@@ -8,8 +8,6 @@
   --glass-border: rgba(255, 255, 255, 0.22);
   --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   --gold: #fde68a;
-  --gold-strong: #f59e0b;
-  --rose: #fda4af;
   --text-main: #fffbeb;
   --text-muted: rgba(255, 251, 235, 0.78);
 }
@@ -25,6 +23,7 @@ html, body {
   width: 100%;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pyidaungsu", sans-serif;
   color: var(--text-main);
   background: var(--bg-xmas);
@@ -72,7 +71,6 @@ button, a {
   opacity: 1;
 }
 
-/* Glass Card Base */
 .glass-card {
   background: var(--glass-bg);
   backdrop-filter: blur(16px);
@@ -83,7 +81,7 @@ button, a {
 }
 
 /* ==========================================================================
-   TOP BAR & SCENE SWITCHER (RELIABLE MOBILE TOUCH)
+   TOP BAR & SCENE SWITCHER
    ========================================================================== */
 .top-bar {
   position: relative;
@@ -210,7 +208,6 @@ button, a {
   font-size: 1.35rem;
   font-weight: 700;
   margin-bottom: 10px;
-  letter-spacing: 0.2px;
 }
 
 .countdown-grid {
@@ -242,7 +239,7 @@ button, a {
 }
 
 /* ==========================================================================
-   CHRISTMAS STAGES (SNOWGLOBE & 7 ORNAMENTS)
+   CHRISTMAS STAGES
    ========================================================================== */
 .xmas-stage {
   display: none;
@@ -266,14 +263,8 @@ button, a {
   transition: transform 0.45s ease;
 }
 
-.snowglobe-btn.shake {
-  animation: globeShake 0.45s ease;
-}
-
-.snowglobe-btn.zoom-into-tree {
-  transform: scale(1.25);
-  opacity: 0;
-}
+.snowglobe-btn.shake { animation: globeShake 0.45s ease; }
+.snowglobe-btn.zoom-into-tree { transform: scale(1.25); opacity: 0; }
 
 @keyframes globeShake {
   0%, 100% { transform: rotate(0deg); }
@@ -299,12 +290,7 @@ button, a {
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
 }
 
-.globe-inner-snow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
+.globe-inner-snow { position: absolute; inset: 0; pointer-events: none; }
 .globe-flake {
   position: absolute;
   top: -10px;
@@ -329,14 +315,9 @@ button, a {
   color: var(--gold);
   font-weight: 700;
   font-size: 0.9rem;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
 }
 
-.stage-hint, .progress-text {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  text-align: center;
-}
+.stage-hint, .progress-text { font-size: 0.86rem; color: var(--text-muted); text-align: center; }
 
 .tree-topbar, .ny-progress-row {
   width: 100%;
@@ -354,15 +335,8 @@ button, a {
   margin: auto;
 }
 
-.xmas-tree-svg, .constellation-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.ornaments-layer, .stars-layer {
-  position: absolute;
-  inset: 0;
-}
+.xmas-tree-svg, .constellation-svg { width: 100%; height: 100%; }
+.ornaments-layer, .stars-layer { position: absolute; inset: 0; }
 
 .ornament-node, .star-node {
   position: absolute;
@@ -377,7 +351,7 @@ button, a {
   font-weight: 700;
   display: grid;
   place-items: center;
-  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .ornament-node.next-up, .star-node.next-up {
@@ -390,14 +364,9 @@ button, a {
   background: linear-gradient(135deg, #f59e0b, #fde68a);
   color: #111827;
   border-color: #fff;
-  box-shadow: 0 0 18px rgba(253, 230, 138, 0.85);
 }
 
-.ornament-node.is-star-topper {
-  width: 44px;
-  height: 44px;
-  font-size: 1.2rem;
-}
+.ornament-node.is-star-topper { width: 44px; height: 44px; font-size: 1.2rem; }
 
 @keyframes gentlePulse {
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
@@ -414,14 +383,10 @@ button, a {
   transition: all 0.4s ease;
 }
 
-.gift-reveal-wrap.unlocked {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
+.gift-reveal-wrap.unlocked { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
 /* ==========================================================================
-   NEW YEAR CONSTELLATION & ACTION BUTTONS (FIXED FOR MOBILE TAPS)
+   NEW YEAR CONSTELLATION & ACTION BUTTONS
    ========================================================================== */
 .ny-constellation-stage {
   flex: 1;
@@ -441,14 +406,8 @@ button, a {
   filter: drop-shadow(0 0 4px rgba(253, 230, 138, 0.8));
 }
 
-.heart-fill {
-  fill: rgba(253, 164, 175, 0);
-  transition: fill 1.2s ease;
-}
-
-.heart-fill.complete {
-  fill: rgba(253, 164, 175, 0.16);
-}
+.heart-fill { fill: rgba(253, 164, 175, 0); transition: fill 1.2s ease; }
+.heart-fill.complete { fill: rgba(253, 164, 175, 0.16); }
 
 .ny-actions-wrap {
   display: grid;
@@ -460,17 +419,9 @@ button, a {
   transition: all 0.4s ease;
 }
 
-.ny-actions-wrap.unlocked {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
+.ny-actions-wrap.unlocked { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.full-width-btn { grid-column: 1 / -1; }
 
-.full-width-btn {
-  grid-column: 1 / -1;
-}
-
-/* Unified Pill Buttons (Inspired by guguhome clean buttons) */
 .action-pill-btn {
   min-height: 46px;
   padding: 10px 16px;
@@ -484,21 +435,14 @@ button, a {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 0.15s ease, background 0.2s ease;
 }
 
-.action-pill-btn span {
-  pointer-events: none;
-}
-
-.action-pill-btn:active {
-  transform: scale(0.97);
-}
+.action-pill-btn span { pointer-events: none; }
+.action-pill-btn:active { transform: scale(0.97); }
 
 .action-pill-btn.primary-glow {
   background: linear-gradient(135deg, #f59e0b, #ef4444);
   border-color: rgba(253, 230, 138, 0.6);
-  color: #fff;
   box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
 }
 
@@ -541,16 +485,8 @@ button, a {
   padding: 16px;
 }
 
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
+.modal-backdrop.open { display: flex; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
 .letter-modal-card {
   width: 100%;
@@ -562,11 +498,7 @@ button, a {
   gap: 12px;
 }
 
-.modal-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--gold);
-}
+.modal-title { font-size: 1.2rem; font-weight: 700; color: var(--gold); }
 
 .letter-body {
   flex: 1;
@@ -579,38 +511,55 @@ button, a {
 }
 
 /* ==========================================================================
-   2026 RECAP: 18-MEMORY GRID + GUGUHOME-STYLE ZOOM VIEW
+   2026 RECAP: WIDER 2-COL GRID + SCROLL HINT + ZOOM VIEW
    ========================================================================== */
 .recap-grid-panel {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  max-width: 440px;
-  height: 86dvh;
+  max-width: 450px;
+  height: 87dvh;
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.recap-grid-heading {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-top: 4px;
-}
-
-.recap-grid-sub {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
+.recap-grid-heading { font-size: 1.15rem; font-weight: 700; margin-top: 4px; }
+.recap-grid-sub { font-size: 0.8rem; color: var(--text-muted); }
 
 .recap-grid {
   flex: 1;
   overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding-bottom: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 2px 2px 54px;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
 }
+
+.recap-grid-panel::after {
+  content: "↓ Scroll down for more memories";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold);
+  background: linear-gradient(to top, rgba(10, 16, 36, 0.96) 28%, rgba(10, 16, 36, 0));
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.recap-grid-panel.scrolled-end::after { opacity: 0; }
 
 .recap-thumb-card {
   background: rgba(255, 255, 255, 0.1);
@@ -622,33 +571,25 @@ button, a {
   text-align: left;
   padding: 0;
   color: var(--text-main);
-  transition: transform 0.15s ease;
 }
 
-.recap-thumb-card:active {
-  transform: scale(0.96);
-}
+.recap-thumb-card:active { transform: scale(0.97); }
 
 .recap-thumb-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   background: rgba(0, 0, 0, 0.35);
   overflow: hidden;
 }
 
 .recap-thumb-media img,
-.recap-thumb-media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.recap-thumb-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .video-badge {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 6px;
+  right: 6px;
   background: rgba(0, 0, 0, 0.65);
   border-radius: 999px;
   padding: 2px 6px;
@@ -656,17 +597,24 @@ button, a {
 }
 
 .recap-thumb-title {
-  padding: 6px;
-  font-size: 0.68rem;
+  padding: 8px 9px;
+  font-size: 0.78rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.35;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* Zoom Detail View with guguhome-style floating circular < > arrows */
+/* Zoom Detail View (edge-swipe guarded) */
+.recap-detail-panel,
+.recap-detail-shell,
+.recap-media-frame {
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+
 .recap-detail-panel {
   width: 100%;
   max-width: 440px;
@@ -708,25 +656,12 @@ button, a {
   display: grid;
   place-items: center;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease, opacity 0.2s ease;
 }
 
-.recap-arrow-btn:active {
-  transform: translateY(-50%) scale(0.92);
-}
-
-.recap-arrow-btn:disabled {
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-.arrow-left {
-  left: -10px;
-}
-
-.arrow-right {
-  right: -10px;
-}
+.recap-arrow-btn:active { transform: translateY(-50%) scale(0.92); }
+.recap-arrow-btn:disabled { opacity: 0.3; pointer-events: none; }
+.arrow-left { left: -10px; }
+.arrow-right { right: -10px; }
 
 .recap-media-frame {
   width: 100%;
@@ -741,20 +676,9 @@ button, a {
 }
 
 .recap-media-frame img,
-.recap-media-frame video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+.recap-media-frame video { width: 100%; height: 100%; object-fit: contain; }
 
-.recap-text-box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: center;
-  padding: 2px 6px;
-}
-
+.recap-text-box { display: flex; flex-direction: column; gap: 4px; text-align: center; padding: 2px 6px; }
 .recap-date-pill {
   align-self: center;
   font-size: 0.72rem;
@@ -765,17 +689,8 @@ button, a {
   border-radius: 999px;
 }
 
-.recap-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-top: 2px;
-}
-
-.recap-caption {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--text-muted);
-}
+.recap-title { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+.recap-caption { font-size: 0.85rem; line-height: 1.45; color: var(--text-muted); }
 
 .recap-progress-track {
   width: 100%;
@@ -795,18 +710,8 @@ button, a {
 /* ==========================================================================
    UNSAID THOUGHTS FIREWORK OVERLAY
    ========================================================================== */
-.thoughts-backdrop {
-  background: #050612;
-  padding: 0;
-}
-
-.fw-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
+.thoughts-backdrop { background: #050612; padding: 0; }
+.fw-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 
 .thoughts-topbar {
   position: absolute;
@@ -848,11 +753,7 @@ button, a {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.thought-text {
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: #fff;
-}
+.thought-text { font-size: 0.98rem; line-height: 1.55; color: #fff; }
 
 .thoughts-bottombar {
   position: absolute;
@@ -864,19 +765,19 @@ button, a {
   justify-content: center;
 }
 
-/* Toast Notification */
+/* Toast Notification — Moved to TOP below header */
 .toast-msg {
   position: fixed;
-  bottom: max(24px, env(safe-area-inset-bottom));
+  top: max(68px, calc(env(safe-area-inset-top) + 56px));
   left: 50%;
-  transform: translate(-50%, 20px);
+  transform: translate(-50%, -14px);
   z-index: 100;
-  background: rgba(17, 24, 39, 0.92);
-  border: 1px solid rgba(253, 230, 138, 0.4);
+  background: rgba(17, 24, 39, 0.94);
+  border: 1px solid rgba(253, 230, 138, 0.45);
   color: #fff;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   opacity: 0;
   pointer-events: none;
   transition: all 0.25s ease;
