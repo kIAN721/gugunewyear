@@ -214,7 +214,7 @@
             </div>
           </div>
 
-          <!-- Finale Action Buttons (Side-by-Side cleanly BELOW the sky map) -->
+          <!-- Finale Action Buttons (3 Separate Features BELOW the sky map) -->
           <div class="ny-letter-reveal" id="nyLetterReveal">
             <button class="gift-box-btn ny-recap-btn" id="nyRecapBtn">
               <span class="gift-box-emoji">📸</span>
@@ -222,7 +222,11 @@
             </button>
             <button class="gift-box-btn ny-letter-btn" id="nyLetterBtn">
               <span class="gift-box-emoji">💌</span>
-              <span id="nyLetterBtnLabel">2027 New Year Letter</span>
+              <span id="nyLetterBtnLabel">2027 Letter</span>
+            </button>
+            <button class="gift-box-btn ny-thoughts-btn" id="nyThoughtsBtn">
+              <span class="gift-box-emoji">🎆</span>
+              <span>Unsaid Thoughts</span>
             </button>
           </div>
 
@@ -246,20 +250,68 @@
     </div>
   </div>
 
-  <!-- 2026 Year Recap Modal (Vertical Starlight Polaroid Timeline) -->
+  <!-- 2026 Year Recap Modal (No-Scroll Glass Card + Tap-to-Zoom) -->
   <div class="modal-backdrop" id="recapModal" aria-hidden="true">
-    <div class="glass-modal recap-modal-card">
-      <button class="modal-close-x" id="recapCloseX" aria-label="Close Recap">✕</button>
-      <div class="modal-badge">✨ Our 2026 Memories</div>
-      <h2 class="modal-title">2026 Year Recap</h2>
-      <p class="recap-subtitle">Every little chapter that led us to 2027</p>
-
-      <!-- Scrollable Vertical Polaroid Timeline populated by JS -->
-      <div class="recap-timeline-scroll">
-        <div class="recap-timeline-list" id="recapTimelineList"></div>
+    <div class="glass-modal recap-glass-card">
+      <div class="recap-top">
+        <span class="modal-badge recap-counter-badge" id="recapCounter">1 / 18</span>
+        <span class="recap-date-pill" id="recapDate"></span>
+        <button class="modal-close-x recap-close-inline" id="recapCloseX" aria-label="Close Recap">✕</button>
       </div>
 
-      <button class="primary-glow-btn" id="recapDoneBtn">Back to Our 2027 Sky ✨</button>
+      <!-- Media Frame (Fits full photo/video without cropping; tap photo to zoom) -->
+      <div class="recap-media-frame">
+        <img id="recapImg" class="recap-media is-hidden" alt="2026 Memory" />
+        <video id="recapVideo" class="recap-media is-hidden" controls playsinline preload="metadata"></video>
+        <span id="zoomHint" class="zoom-hint is-hidden">🔍 Tap to zoom</span>
+      </div>
+
+      <!-- Title & English Caption -->
+      <div class="recap-info">
+        <h3 class="recap-title" id="recapTitle"></h3>
+        <p class="recap-caption" id="recapCaption"></p>
+      </div>
+
+      <!-- Navigation Bar -->
+      <div class="recap-controls">
+        <button class="recap-nav-btn" id="recapPrev" aria-label="Previous Memory">&larr; Prev</button>
+        <div class="recap-progress-track">
+          <div class="recap-progress-bar" id="recapProgressBar"></div>
+        </div>
+        <button class="recap-nav-btn" id="recapNext" aria-label="Next Memory">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Zoom Fullscreen Lightbox for Recap Photos -->
+  <div class="lightbox-backdrop" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Zoom">✕</button>
+    <img id="lightboxImg" class="lightbox-img" alt="Zoomed Memory" />
+  </div>
+
+  <!-- Unsaid Thoughts Firework Overlay (Separate from New Year Letter) -->
+  <div class="thoughts-overlay" id="thoughtsModal" aria-hidden="true">
+    <canvas id="fwCanvas"></canvas>
+
+    <div class="thoughts-ui">
+      <div class="thoughts-top">
+        <span class="modal-badge recap-counter-badge" id="thoughtsCounter">🎆 Unsaid Thoughts (0 / 1)</span>
+        <button class="modal-close-x recap-close-inline" id="thoughtsCloseX" aria-label="Close Unsaid Thoughts">✕</button>
+      </div>
+
+      <div class="thoughts-center">
+        <p class="thoughts-prompt" id="thoughtsPrompt">
+          Tap the night sky or press launch<br>to reveal an unsaid thought ✨
+        </p>
+        <div class="thought-card is-hidden" id="thoughtCard">
+          <span class="thought-tag" id="thoughtTag">Unsaid Thought</span>
+          <p class="thought-text" id="thoughtText"></p>
+        </div>
+      </div>
+
+      <div class="thoughts-bottom">
+        <button class="primary-glow-btn" id="btnLaunchFw">🎆 Launch Firework</button>
+      </div>
     </div>
   </div>
 
