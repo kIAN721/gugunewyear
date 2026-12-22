@@ -3,268 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Christmas & New Year 2027 ✨</title>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <title>For 顾顾 — Christmas & New Year 2027</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, and Padauk for Burmese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body data-scene="christmas">
+<body class="theme-xmas">
 
-  <!-- Fullscreen Interactive Background Canvas (Snowflakes <-> Starry Sky & Fireworks) -->
-  <canvas id="skyCanvas"></canvas>
+  <!-- Ambient Background Canvas (Snow for Xmas / Stars for New Year) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sunrise Horizon Glow Overlay (Used in Part 2 Finale) -->
-  <div id="sunriseOverlay" class="sunrise-overlay"></div>
+  <!-- Main Non-Scrollable 100dvh App Shell -->
+  <main class="app-shell">
 
-  <!-- Top Navigation & Smooth Chapter Switcher -->
-  <header class="top-nav">
-    <a href="https://kian721.github.io/guguhome/" class="nav-btn back-btn" aria-label="Back to Hub">
-      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-      <span>Hub</span>
-    </a>
-
-    <!-- GPU-Accelerated Sliding Pill Switcher -->
-    <div class="chapter-switcher" role="tablist" aria-label="Holiday Chapters">
-      <div class="switcher-pill" id="switcherPill"></div>
-      <button class="switch-tab active" id="tabChristmas" data-target="christmas" role="tab" aria-selected="true">
-        <span class="tab-icon">🎄</span>
-        <span class="tab-text">Dec 25</span>
-      </button>
-      <button class="switch-tab" id="tabNewYear" data-target="newyear" role="tab" aria-selected="false">
-        <span class="tab-icon">🎆</span>
-        <span class="tab-text">Jan 1</span>
-      </button>
-    </div>
-
-    <button class="nav-btn audio-btn" id="bgmToggle" aria-label="Toggle Music">
-      <span id="bgmIcon">🔇</span>
-    </button>
-  </header>
-
-  <!-- Main Viewport Container -->
-  <main class="stage-viewport">
-
-    <!-- ==========================================
-         PART 1: CHRISTMAS SCENE (DEC 25, 2026)
-         ========================================== -->
-    <section class="scene-panel active" id="sceneChristmas" aria-labelledby="tabChristmas">
-      
-      <!-- Countdown & Status Card -->
-      <div class="glass-header-card" id="xmasHeaderCard">
-        <div class="badge-row">
-          <!-- Tap this icon 5 times quickly to toggle Dev Unlock -->
-          <button class="secret-dev-trigger" id="xmasDevTrigger" title="Christmas Magic">🎄</button>
-          <span class="season-tag" id="xmasStatusTag">Unlocks Dec 25, 2026</span>
-        </div>
-        <h1 class="scene-title">Cozy Christmas Wonderland</h1>
-        <p class="scene-subtitle" id="xmasSubtitle">Count down to Christmas morning or tap the snowglobe when the clock strikes zero.</p>
-
-        <!-- Live Countdown Grid -->
-        <div class="countdown-grid" id="xmasCountdown">
-          <div class="time-box"><span id="xmasDays">00</span><small>Days</small></div>
-          <div class="time-colon">:</div>
-          <div class="time-box"><span id="xmasHours">00</span><small>Hrs</small></div>
-          <div class="time-colon">:</div>
-          <div class="time-box"><span id="xmasMins">00</span><small>Min</small></div>
-          <div class="time-colon">:</div>
-          <div class="time-box"><span id="xmasSecs">00</span><small>Sec</small></div>
-        </div>
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="tab-switcher" role="tablist">
+        <button id="tab-xmas" class="tab-btn active" role="tab" aria-selected="true">
+          <span class="dev-trigger" id="dev-xmas-icon">🎄</span> Christmas
+        </button>
+        <button id="tab-ny" class="tab-btn" role="tab" aria-selected="false">
+          <span class="dev-trigger" id="dev-ny-icon">✨</span> New Year
+        </button>
       </div>
 
-      <!-- Interactive Stage Container (Snowglobe -> 7-Ornament Tree -> Gift Box) -->
-      <div class="interactive-stage" id="xmasInteractiveStage">
+      <button id="bgm-toggle" class="icon-btn" aria-label="Toggle Music" title="Music">
+        <span id="bgm-icon">🔇</span>
+      </button>
+    </header>
 
-        <!-- STAGE 1: Interactive Glass Snowglobe -->
-        <div class="xmas-substage active" id="xmasStageGlobe">
-          <div class="snowglobe-wrapper" id="snowglobeBtn" role="button" tabindex="0" aria-label="Shake Snowglobe">
-            <div class="snowglobe-glass">
-              <div class="globe-shine"></div>
-              <div class="globe-inner-snow" id="globeInnerSnow"></div>
-              <!-- Miniature Pine Tree Inside Globe -->
-              <svg class="globe-mini-tree" viewBox="0 0 120 140" fill="none">
-                <polygon points="60,16 26,64 94,64" fill="#15803D" />
-                <polygon points="60,42 20,94 100,94" fill="#166534" />
-                <polygon points="60,68 14,120 106,120" fill="#14532D" />
-                <rect x="52" y="120" width="16" height="14" rx="2" fill="#78350F" />
-                <circle cx="60" cy="14" r="6" fill="#FDE68A" />
-                <circle cx="48" cy="56" r="3.5" fill="#EF4444" />
-                <circle cx="72" cy="80" r="3.5" fill="#F59E0B" />
-                <circle cx="42" cy="104" r="4" fill="#EF4444" />
-                <circle cx="76" cy="108" r="3.5" fill="#FDE68A" />
-              </svg>
-              <div class="globe-snow-floor"></div>
-            </div>
-            <div class="snowglobe-base">
-              <div class="globe-plaque">Dec 25 • For 顾顾</div>
-            </div>
-          </div>
-          <p class="stage-hint-pill" id="xmasStageHint">🔒 Waiting for Christmas Eve Midnight...</p>
-        </div>
+    <!-- ================= CHRISTMAS VIEW ================= -->
+    <section id="view-xmas" class="stage-view active">
+      <div class="glass-hero">
+        <span class="hero-badge">December 25, 2026</span>
+        <h1 class="hero-title">Merry Christmas,<br><span class="accent-name">顾顾</span></h1>
+        <p class="hero-sub">A little winter gift made with love across the miles.</p>
 
-        <!-- STAGE 2 & 3: 7-Ornament Glowing Tree & Single-Tap Gift Box -->
-        <div class="xmas-substage" id="xmasStageTree">
-          <div class="tree-progress-bar">
-            <span id="xmasProgressText">Light the 7 Christmas Ornaments (0 / 7)</span>
-            <button class="mini-reset-btn" id="backToGlobeBtn" title="Back to Snowglobe">❄️ Globe</button>
-          </div>
-
-          <div class="tree-scene-container">
-            <!-- Illustrated SVG Christmas Tree -->
-            <svg class="main-xmas-tree" viewBox="0 0 260 310" fill="none">
-              <circle cx="130" cy="155" r="110" fill="url(#treeGlow)" opacity="0.45" />
-              <rect x="114" y="262" width="32" height="34" rx="4" fill="#5C2D16" />
-              <path d="M130 28 L54 118 H206 L130 28Z" fill="#166534" stroke="#FDE68A" stroke-opacity="0.2" stroke-width="1.5" />
-              <path d="M130 78 L36 190 H224 L130 78Z" fill="#15803D" stroke="#FDE68A" stroke-opacity="0.2" stroke-width="1.5" />
-              <path d="M130 136 L20 266 H240 L130 136Z" fill="#14532D" stroke="#FDE68A" stroke-opacity="0.25" stroke-width="1.5" />
-              <path d="M78 106 Q130 128 182 106" stroke="#FDE68A" stroke-width="2" stroke-dasharray="4 4" opacity="0.55" fill="none"/>
-              <path d="M56 176 Q130 206 204 176" stroke="#FDE68A" stroke-width="2" stroke-dasharray="4 4" opacity="0.55" fill="none"/>
-              <path d="M38 246 Q130 278 222 246" stroke="#FDE68A" stroke-width="2" stroke-dasharray="4 4" opacity="0.55" fill="none"/>
-              <defs>
-                <radialGradient id="treeGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.5" />
-                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-            </svg>
-
-            <!-- 7 Interactive Ornaments rendered by JS -->
-            <div class="ornaments-layer" id="ornamentsLayer"></div>
-          </div>
-
-          <!-- STAGE 3: Single-Tap Wrapped Gift Box (Placed cleanly BELOW the tree) -->
-          <div class="under-tree-gift" id="xmasGiftContainer">
-            <button class="gift-box-btn" id="xmasGiftBtn" aria-label="Unwrap Christmas Gift">
-              <span class="gift-box-emoji" id="giftBoxEmoji">🎁</span>
-              <span class="gift-box-label" id="giftBoxLabel">Tap to Unwrap Your Gift!</span>
-            </button>
+        <!-- Locked State: Countdown -->
+        <div id="xmas-locked" class="lock-box">
+          <p class="lock-label">Unlocks on Dec 25 (MMT)</p>
+          <div class="countdown-grid" id="xmas-countdown">
+            <div class="cd-unit"><span class="cd-num" data-unit="d">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" data-unit="h">00</span><span class="cd-lbl">Hrs</span></div>
+            <div class="cd-unit"><span class="cd-num" data-unit="m">00</span><span class="cd-lbl">Min</span></div>
+            <div class="cd-unit"><span class="cd-num" data-unit="s">00</span><span class="cd-lbl">Sec</span></div>
           </div>
         </div>
 
+        <!-- Unlocked State: Action -->
+        <div id="xmas-unlocked" class="action-stack hidden">
+          <button id="btn-open-xmas-letter" class="primary-btn glow-xmas">
+            🎁 Open Christmas Letter
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         PART 2: NEW YEAR SCENE (JAN 1, 2027)
-         ========================================== -->
-    <section class="scene-panel" id="sceneNewYear" aria-labelledby="tabNewYear">
-      
-      <!-- Countdown & Status Card -->
-      <div class="glass-header-card" id="nyHeaderCard">
-        <div class="badge-row">
-          <!-- Tap this icon 5 times quickly to toggle Dev Unlock -->
-          <button class="secret-dev-trigger" id="nyDevTrigger" title="New Year Stargazer">✨</button>
-          <span class="season-tag" id="nyStatusTag">Unlocks Jan 1, 2027</span>
+    <!-- ================= NEW YEAR VIEW ================= -->
+    <section id="view-ny" class="stage-view">
+      <div class="glass-hero">
+        <span class="hero-badge">January 1, 2027</span>
+        <h1 class="hero-title">Happy New Year,<br><span class="accent-name">顾顾</span></h1>
+        <p class="hero-sub">Counting down to 2027 under the same sky.</p>
+
+        <!-- Locked State: Countdown -->
+        <div id="ny-locked" class="lock-box">
+          <p class="lock-label">Unlocks on Jan 1, 2027 (MMT)</p>
+          <div class="countdown-grid" id="ny-countdown">
+            <div class="cd-unit"><span class="cd-num" data-unit="d">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-unit"><span class="cd-num" data-unit="h">00</span><span class="cd-lbl">Hrs</span></div>
+            <div class="cd-unit"><span class="cd-num" data-unit="m">00</span><span class="cd-lbl">Min</span></div>
+            <div class="cd-unit"><span class="cd-num" data-unit="s">00</span><span class="cd-lbl">Sec</span></div>
+          </div>
         </div>
-        <h1 class="scene-title">Under the Same 2027 Sky</h1>
-        <p class="scene-subtitle" id="nySubtitle">7 golden stars waiting to form our heart constellation at midnight.</p>
 
-        <!-- Live Countdown Grid -->
-        <div class="countdown-grid" id="nyCountdown">
-          <div class="time-box"><span id="nyDays">00</span><small>Days</small></div>
-          <div class="time-colon">:</div>
-          <div class="time-box"><span id="nyHours">00</span><small>Hrs</small></div>
-          <div class="time-colon">:</div>
-          <div class="time-box"><span id="nyMins">00</span><small>Min</small></div>
-          <div class="time-colon">:</div>
-          <div class="time-box"><span id="nySecs">00</span><small>Sec</small></div>
-        </div>
-      </div>
-
-      <!-- Interactive Stage Container (Symmetrical 7-Star Curved Heart Constellation) -->
-      <div class="interactive-stage" id="nyInteractiveStage">
-        <div class="ny-constellation-stage" id="nyConstellationStage">
-          
-          <!-- Progress & Firework Trigger Bar -->
-          <div class="tree-progress-bar ny-progress-bar">
-            <span id="nyProgressText">🔒 Unlocks at 2027 Midnight (0 / 7 Stars)</span>
-            <button class="mini-reset-btn" id="launchFireworkBtn" hidden title="Launch Firework">🎆 Firework</button>
-          </div>
-
-          <!-- Heart Constellation Sky Map -->
-          <div class="constellation-map" id="constellationMap">
-            <svg class="constellation-svg" id="constellationSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="heartLineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FDE68A" />
-                  <stop offset="50%" stop-color="#F59E0B" />
-                  <stop offset="100%" stop-color="#EF4444" />
-                </linearGradient>
-                <radialGradient id="heartFillGlow" cx="50%" cy="48%" r="50%">
-                  <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34" />
-                  <stop offset="70%" stop-color="#F59E0B" stop-opacity="0.12" />
-                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
-                </radialGradient>
-              </defs>
-              <!-- Smooth Curved Heart Glow Fill (Appears when all 7 stars are connected) -->
-              <path id="heartPolygonFill" class="heart-polygon-fill" d="M 50 84 Q 32 72 20 56 Q 10 42 18 28 Q 25 14 36 16 Q 46 18 50 32 Q 54 18 64 16 Q 75 14 82 28 Q 90 42 80 56 Q 68 72 50 84 Z" />
-              <!-- Dynamic Curved Constellation Paths inserted by JS -->
-              <g id="constellationLinesGroup"></g>
-            </svg>
-
-            <!-- 7 Interactive Star Nodes rendered by JS -->
-            <div class="stars-layer" id="starsLayer"></div>
-
-            <!-- Subtle Ocean Horizon at Bottom of Sky Map -->
-            <div class="ocean-horizon">
-              <span class="horizon-caption">🌊 Under the Same Sky • 2027</span>
-            </div>
-          </div>
-
-          <!-- Finale Action Buttons (Side-by-Side cleanly BELOW the sky map) -->
-          <div class="ny-letter-reveal" id="nyLetterReveal">
-            <button class="gift-box-btn ny-recap-btn" id="nyRecapBtn">
-              <span class="gift-box-emoji">📸</span>
-              <span>2026 Recap</span>
-            </button>
-            <button class="gift-box-btn ny-letter-btn" id="nyLetterBtn">
-              <span class="gift-box-emoji">💌</span>
-              <span id="nyLetterBtnLabel">2027 New Year Letter</span>
-            </button>
-          </div>
-
+        <!-- Unlocked State: 3 Separate Features -->
+        <div id="ny-unlocked" class="action-stack hidden">
+          <button id="btn-open-recap" class="primary-btn glow-ny">
+            📸 2026 Recap
+          </button>
+          <button id="btn-open-ny-letter" class="secondary-btn">
+            💌 New Year Letter
+          </button>
+          <button id="btn-open-thoughts" class="secondary-btn thoughts-btn">
+            🎆 Unsaid Thoughts
+          </button>
         </div>
       </div>
-
     </section>
 
+    <!-- Subtle Footer -->
+    <footer class="app-footer">
+      Made for 顾顾 &bull; Always with you
+    </footer>
   </main>
 
-  <!-- Main Holiday Letter Modal -->
-  <div class="modal-backdrop" id="letterModal" aria-hidden="true">
-    <div class="glass-modal main-letter-card">
-      <button class="modal-close-x" id="letterCloseX" aria-label="Close Letter">✕</button>
-      <div class="modal-badge" id="letterBadge">🎁 Merry Christmas, 顾顾</div>
-      <h2 class="modal-title" id="letterTitle">My Christmas Letter to You</h2>
-
-      <div class="letter-scroll-body" id="letterBody"></div>
-
-      <button class="primary-glow-btn" id="letterDoneBtn">Close with Love ❤️</button>
+  <!-- ================= LETTER MODAL (XMAS & NY) ================= -->
+  <div id="letter-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card letter-card">
+      <div class="modal-header">
+        <span id="letter-badge" class="modal-badge"></span>
+        <button class="close-btn" data-close="letter-modal" aria-label="Close">&times;</button>
+      </div>
+      <h2 id="letter-title" class="letter-title"></h2>
+      <div id="letter-body" class="letter-body"></div>
     </div>
   </div>
 
-  <!-- 2026 Year Recap Modal (Vertical Starlight Polaroid Timeline) -->
-  <div class="modal-backdrop" id="recapModal" aria-hidden="true">
-    <div class="glass-modal recap-modal-card">
-      <button class="modal-close-x" id="recapCloseX" aria-label="Close Recap">✕</button>
-      <div class="modal-badge">✨ Our 2026 Memories</div>
-      <h2 class="modal-title">2026 Year Recap</h2>
-      <p class="recap-subtitle">Every little chapter that led us to 2027</p>
-
-      <!-- Scrollable Vertical Polaroid Timeline populated by JS -->
-      <div class="recap-timeline-scroll">
-        <div class="recap-timeline-list" id="recapTimelineList"></div>
+  <!-- ================= 2026 RECAP MODAL (NO-SCROLL GLASS CARD) ================= -->
+  <div id="recap-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="recap-glass-card">
+      <!-- Top Row -->
+      <div class="recap-top">
+        <span id="recap-counter" class="modal-badge">1 / 18</span>
+        <span id="recap-date" class="recap-date"></span>
+        <button class="close-btn" data-close="recap-modal" aria-label="Close">&times;</button>
       </div>
 
-      <button class="primary-glow-btn" id="recapDoneBtn">Back to Our 2027 Sky ✨</button>
+      <!-- Media Frame (Tap photo to zoom in) -->
+      <div class="recap-media-frame" id="recap-media-frame">
+        <img id="recap-img" class="recap-media hidden" alt="2026 Memory" />
+        <video id="recap-video" class="recap-media hidden" controls playsinline preload="metadata"></video>
+        <span id="zoom-hint" class="zoom-hint hidden">🔍 Tap to zoom</span>
+      </div>
+
+      <!-- Title & Burmese Caption -->
+      <div class="recap-info">
+        <h3 id="recap-title" class="recap-title"></h3>
+        <p id="recap-caption" class="recap-caption"></p>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="recap-controls">
+        <button id="recap-prev" class="nav-pill" aria-label="Previous">&larr; Prev</button>
+        <div class="recap-progress-track">
+          <div id="recap-progress-bar" class="recap-progress-bar"></div>
+        </div>
+        <button id="recap-next" class="nav-pill" aria-label="Next">Next &rarr;</button>
+      </div>
     </div>
   </div>
 
-  <!-- Gentle Toast Notification -->
-  <div id="toastMsg" class="toast-msg" aria-live="polite"></div>
+  <!-- ================= TAP-TO-ZOOM LIGHTBOX ================= -->
+  <div id="lightbox" class="lightbox-overlay hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close zoom">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" alt="Zoomed memory" />
+  </div>
+
+  <!-- ================= UNSAID THOUGHTS FIREWORK OVERLAY ================= -->
+  <div id="thoughts-modal" class="thoughts-overlay hidden" role="dialog" aria-modal="true">
+    <canvas id="fw-canvas"></canvas>
+
+    <div class="thoughts-ui">
+      <div class="thoughts-top">
+        <span id="thoughts-counter" class="modal-badge">🎆 Unsaid Thoughts (0 / 1)</span>
+        <button class="close-btn" data-close="thoughts-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="thoughts-center">
+        <p id="thoughts-prompt" class="thoughts-prompt">
+          Tap the night sky or press launch<br>to reveal an unsaid thought ✨
+        </p>
+        <div id="thought-card" class="thought-card hidden">
+          <span id="thought-tag" class="thought-tag">Unsaid Thought</span>
+          <p id="thought-text" class="thought-text"></p>
+        </div>
+      </div>
+
+      <div class="thoughts-bottom">
+        <button id="btn-launch-fw" class="primary-btn glow-ny">
+          🎆 Launch Firework
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Audio Elements -->
+  <audio id="audio-xmas" src="audio/xmas.mp3" loop preload="auto"></audio>
+  <audio id="audio-ny" src="audio/newyear.mp3" loop preload="auto"></audio>
 
   <script src="js/script.js"></script>
 </body>
