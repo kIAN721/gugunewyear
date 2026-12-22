@@ -623,7 +623,6 @@ function renderRecapSlide() {
   const mediaPath = item.photo ? item.photo.trim() : '';
   const isVideo = /\.(mp4|webm|mov|ogg)$/i.test(mediaPath);
 
-  // Pause any currently playing video when switching slides
   if (recapVideo) {
     recapVideo.pause();
     recapVideo.removeAttribute('src');
@@ -660,7 +659,8 @@ if (recapVideo) {
 }
 
 if (recapPrev) {
-  recapPrev.addEventListener('click', () => {
+  recapPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (recapIndex > 0) {
       recapIndex--;
       renderRecapSlide();
@@ -669,12 +669,34 @@ if (recapPrev) {
 }
 
 if (recapNext) {
-  recapNext.addEventListener('click', () => {
+  recapNext.addEventListener('click', (e) => {
+    e.stopPropagation();
     if (recapIndex < RECAP_2026.length - 1) {
       recapIndex++;
       renderRecapSlide();
     }
   });
+}
+
+// Swipe left/right inside Recap to change slides smoothly on mobile
+let recapTouchStartX = 0;
+if (recapModal) {
+  recapModal.addEventListener('touchstart', (e) => {
+    recapTouchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  recapModal.addEventListener('touchend', (e) => {
+    const diffX = e.changedTouches[0].clientX - recapTouchStartX;
+    if (Math.abs(diffX) > 45) {
+      if (diffX < 0 && recapIndex < RECAP_2026.length - 1) {
+        recapIndex++;
+        renderRecapSlide();
+      } else if (diffX > 0 && recapIndex > 0) {
+        recapIndex--;
+        renderRecapSlide();
+      }
+    }
+  }, { passive: true });
 }
 
 // Tap-to-Zoom Lightbox (Photos only)
@@ -742,13 +764,13 @@ const XMAS_MAIN_LETTER = {
 
 Merry Christmas, my precious. 🎄✨
 
-This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t🥹😭—so that’s why I made this. I hope you like it and can see all the effort I put into it.
+This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t😭—so that’s why I made this. I hope you like it and can see all the effort I put into it.
 
 Thank you for being my safe place, my home, my only happiness, and my favourite person since we got to know each other🥺. Rest well, stay warm, and get ready for the coming New Year🤍.
 
 ဒီလိုနေ့တွေမှာ ဝမ်ဝမ်း တစ်ကယ် ကုကုနဲ့တူတူ ရှိချင်တာပါ။ ရန်ကုန်မှာရှိရင် ကုကုကတော့ လုံးဝ No ဆိုပြီး ငြင်းမယ်တောင်ထင် 🤣။ ဒါမဲ့လည်း ထိုးရင်ထိုးခံရပါစေ ခဏပဲဖြစ်ဖြစ် ရအောင်လာတွေ့မှာ သိတယ်မလား 🙄
 
-လက်ဆောင်လေးလည်း ပေးချင်—sweater ပါးပါးလေး လက်ဆောင်ပေးချင်တာ။ ပါးပါးလေးဆိုတော့လေ အရမ်းမပူပဲ ပေါ့ပေါ့ပါးပါးနဲ့ ဝတ်လို့ရတာလေးပေါ့။ ကုကုက တစ်ခါတစ်လေ အေးတတ်တော့လေ ဖက်ထားလို့လည်းမရတော့ကျ ရတဲ့နည်းလေးနဲ့ အနွေးဓာတ်လေး ပေးချင်တာပေါ့ ဟီးဟီးးး။ ဒီလိုနေ့လေးမှာ ပေးရရင် အရမ်း special ဖြစ်မှာပဲ 😭။ ကုကုကတော့ မယုံပေမဲ့ ကုကုက အမြဲ ဝမ်ဝမ်းစိတ်ထဲမှာ ရှိတယ်နော် 🥺။ ကဲကဲ စာရှည်သွားပါပြီ။
+လက်ဆောင်လေးလည်း ပေးချင်—sweater ပါးပါးလေး လက်ဆောင်ပေးချင်တာ။ ပါးပါးလေးဆိုတော့လေ အရမ်းမပူပဲ ပေါ့ပေါ့ပါးပါးနဲ့ ဝတ်လို့ရတာလေးပေါ့။ ကုကုက တစ်ခါတစ်လေ အေးတတ်တော့လေ ဖက်ထားလို့လည်းမရတော့ကျ သိပ်ခံရမှာလေ🫠 ရတဲ့နည်းလေးနဲ့ အနွေးဓာတ်လေး ပေးချင်တာပေါ့ ဟီးဟီးးး။ ဒီလိုနေ့လေးမှာ ပေးရရင် အရမ်း special ဖြစ်မှာပဲ 😭။ ကုကုကတော့ မယုံပေမဲ့ ကုကုက အမြဲ ဝမ်ဝမ်းစိတ်ထဲမှာ ရှိတယ်နော် 🥺။ ကဲကဲ စာရှည်သွားပါပြီ။
 
 Once again, “Merry Christmas ပါ ကုကုလေးရေ” ❤️
 
@@ -1131,7 +1153,7 @@ function launchThoughtRocket(targetX, targetY, onBurst) {
     y: fwCanvas.height,
     tx: targetX,
     ty: targetY,
-    speed: 11,
+    speed: 18,
     onBurst
   });
 }
