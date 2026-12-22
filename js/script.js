@@ -1380,6 +1380,29 @@ if (bgmToggle) {
   });
 }
 
+/* Mobile Touch Fix for Recap Prev / Next */
+if (recapNext) {
+  recapNext.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (recapIndex < RECAP_2026.length - 1) {
+      recapIndex++;
+      renderRecapSlide();
+    }
+  }, { passive: false });
+}
+
+if (recapPrev) {
+  recapPrev.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (recapIndex > 0) {
+      recapIndex--;
+      renderRecapSlide();
+    }
+  }, { passive: false });
+}
+
 // Initialize App
 window.addEventListener('resize', () => {
   resizeCanvas();
