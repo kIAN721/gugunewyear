@@ -1,5 +1,6 @@
 /* ==========================================================================
-   GUGUNEWYEAR - COMPLETE ENGINE (SNOWGLOBE, 7 ORNAMENTS, 7-STAR HEART, 2026 RECAP, 4-TRACK BGM & TELEGRAM)
+   GUGUNEWYEAR - COMPLETE ENGINE (SNOWGLOBE, 7 ORNAMENTS, 7-STAR HEART,
+   2026 NO-SCROLL GLASS RECAP, UNSAID THOUGHTS FIREWORKS, 4-TRACK BGM & TELEGRAM)
    ========================================================================== */
 
 const APP_STATE = {
@@ -244,6 +245,7 @@ function updateCountdowns() {
       if (sunriseEl) sunriseEl.classList.remove('visible');
       closeMainLetterModal();
       closeRecapModal();
+      closeThoughtsModal();
     }
     renderNYConstellation();
   }
@@ -451,7 +453,7 @@ function sendTelegramAlert(eventText) {
 }
 
 /* ==========================================================================
-   7. MAIN LETTER MODAL & 2026 RECAP POLAROID TIMELINE MODAL
+   7. MAIN LETTER MODAL & 2026 NO-SCROLL GLASS RECAP + LIGHTBOX
    ========================================================================== */
 const letterModal = document.getElementById('letterModal');
 const letterBadge = document.getElementById('letterBadge');
@@ -464,6 +466,7 @@ function openMainLetterModal(letterData) {
   letterBadge.textContent = letterData.badge;
   letterTitle.textContent = letterData.title;
   letterBody.textContent = letterData.body;
+  letterBody.scrollTop = 0;
 
   letterModal.classList.add('open');
   letterModal.setAttribute('aria-hidden', 'false');
@@ -484,13 +487,7 @@ if (letterModal) {
   });
 }
 
-/* --------------------------------------------------------------------------
-   MANUAL 2026 YEAR RECAP TEMPLATE (SUPPORTS PHOTOS & VIDEOS)
-   - date:    Date or month label (e.g., "Oct 2026")
-   - title:   Short memory title
-   - photo:   Path to your image or video (e.g., "images/westarttalk.jpg" or "images/clip1.mp4"). Leave "" for placeholder.
-   - caption: Description underneath the media (English or Burmese)
-   -------------------------------------------------------------------------- */
+/* 2026 Recap Data (English Captions Preserved) */
 const RECAP_2026 = [
   {
     date: 'July 23, 2026',
@@ -603,70 +600,122 @@ const RECAP_2026 = [
 ];
 
 const recapModal = document.getElementById('recapModal');
-const recapTimelineList = document.getElementById('recapTimelineList');
 const recapCloseX = document.getElementById('recapCloseX');
-const recapDoneBtn = document.getElementById('recapDoneBtn');
+const recapCounter = document.getElementById('recapCounter');
+const recapDate = document.getElementById('recapDate');
+const recapImg = document.getElementById('recapImg');
+const recapVideo = document.getElementById('recapVideo');
+const zoomHint = document.getElementById('zoomHint');
+const recapTitle = document.getElementById('recapTitle');
+const recapCaption = document.getElementById('recapCaption');
+const recapPrev = document.getElementById('recapPrev');
+const recapNext = document.getElementById('recapNext');
+const recapProgressBar = document.getElementById('recapProgressBar');
 
-function renderRecapTimeline() {
-  if (!recapTimelineList) return;
-  recapTimelineList.innerHTML = '';
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxClose = document.getElementById('lightboxClose');
 
-  RECAP_2026.forEach((item) => {
-    const row = document.createElement('div');
-    row.className = 'recap-item';
+let recapIndex = 0;
 
-    const mediaPath = item.photo ? item.photo.trim() : '';
-    const isVideo = /\.(mp4|webm|mov|ogg)$/i.test(mediaPath);
+function renderRecapSlide() {
+  const item = RECAP_2026[recapIndex];
+  const mediaPath = item.photo ? item.photo.trim() : '';
+  const isVideo = /\.(mp4|webm|mov|ogg)$/i.test(mediaPath);
 
-    let mediaHtml = `<div class="polaroid-placeholder"><span>📸</span><small>Memory Photo Slot</small></div>`;
-    if (mediaPath !== '') {
-      mediaHtml = isVideo
-        ? `<video src="${mediaPath}" controls playsinline preload="metadata"></video>`
-        : `<img src="${mediaPath}" alt="${item.title}" loading="lazy" />`;
-    }
+  // Pause any currently playing video when switching slides
+  if (recapVideo) {
+    recapVideo.pause();
+    recapVideo.removeAttribute('src');
+  }
 
-    row.innerHTML = `
-      <span class="recap-star-dot"></span>
-      <article class="polaroid-card">
-        <div class="polaroid-photo-box">${mediaHtml}</div>
-        <span class="polaroid-date">${item.date}</span>
-        <h3 class="polaroid-title">${item.title}</h3>
-        <p class="polaroid-caption">${item.caption}</p>
-      </article>
-    `;
-    recapTimelineList.appendChild(row);
+  recapCounter.textContent = `${recapIndex + 1} / ${RECAP_2026.length}`;
+  recapDate.textContent = item.date;
+  recapTitle.textContent = item.title;
+  recapCaption.textContent = item.caption;
+
+  if (isVideo) {
+    recapImg.classList.add('is-hidden');
+    zoomHint.classList.add('is-hidden');
+    recapVideo.classList.remove('is-hidden');
+    recapVideo.src = mediaPath;
+    recapVideo.load();
+  } else {
+    recapVideo.classList.add('is-hidden');
+    recapImg.classList.remove('is-hidden');
+    zoomHint.classList.remove('is-hidden');
+    recapImg.src = mediaPath;
+    recapImg.alt = item.title;
+  }
+
+  recapPrev.disabled = recapIndex === 0;
+  recapNext.disabled = recapIndex === RECAP_2026.length - 1;
+  recapProgressBar.style.width = `${((recapIndex + 1) / RECAP_2026.length) * 100}%`;
+}
+
+if (recapVideo) {
+  recapVideo.addEventListener('play', () => {
+    pauseBgmForVideo();
   });
+}
 
-  // Pause other videos and BGM when a recap video starts playing
-  const videos = recapTimelineList.querySelectorAll('video');
-  videos.forEach((vid) => {
-    vid.addEventListener('play', () => {
-      videos.forEach((other) => {
-        if (other !== vid && !other.paused) other.pause();
-      });
-      pauseBgmForVideo();
-    });
+if (recapPrev) {
+  recapPrev.addEventListener('click', () => {
+    if (recapIndex > 0) {
+      recapIndex--;
+      renderRecapSlide();
+    }
+  });
+}
+
+if (recapNext) {
+  recapNext.addEventListener('click', () => {
+    if (recapIndex < RECAP_2026.length - 1) {
+      recapIndex++;
+      renderRecapSlide();
+    }
+  });
+}
+
+// Tap-to-Zoom Lightbox (Photos only)
+if (recapImg) {
+  recapImg.addEventListener('click', () => {
+    lightboxImg.src = recapImg.src;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  });
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  lightboxImg.removeAttribute('src');
+}
+
+if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+if (lightbox) {
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
   });
 }
 
 function openRecapModal() {
-  renderRecapTimeline();
+  recapIndex = 0;
+  renderRecapSlide();
   recapModal.classList.add('open');
   recapModal.setAttribute('aria-hidden', 'false');
   switchBgmTrack('recap');
 }
 
 function closeRecapModal() {
-  if (recapTimelineList) {
-    recapTimelineList.querySelectorAll('video').forEach((vid) => vid.pause());
-  }
+  if (recapVideo) recapVideo.pause();
+  closeLightbox();
   recapModal.classList.remove('open');
   recapModal.setAttribute('aria-hidden', 'true');
   switchBgmTrack(APP_STATE.activeScene);
 }
 
 if (recapCloseX) recapCloseX.addEventListener('click', closeRecapModal);
-if (recapDoneBtn) recapDoneBtn.addEventListener('click', closeRecapModal);
 if (recapModal) {
   recapModal.addEventListener('click', (e) => {
     if (e.target === recapModal) closeRecapModal();
@@ -706,7 +755,6 @@ Once again, “Merry Christmas ပါ ကုကုလေးရေ” ❤️
 Forever yours,
 OneOne`
 };
-
 
 const XMAS_STATE = { litCount: 0, giftOpened: false };
 
@@ -844,7 +892,7 @@ if (xmasGiftBtn) {
     document.getElementById('giftBoxEmoji').textContent = '💝';
     document.getElementById('giftBoxLabel').textContent = 'Open Christmas Letter Again';
     openMainLetterModal(XMAS_MAIN_LETTER);
-    sendTelegramAlert('🎁 GuGu just unwrapped her Christmas Gift & opened your Christmas Letter!');
+    sendTelegramAlert('🎁 顾顾 just unwrapped her Christmas Gift & opened your Christmas Letter!');
   });
 }
 
@@ -876,9 +924,14 @@ const HEART_CURVE_PATHS = [
 
 const NY_MAIN_LETTER = {
   badge: '🎆 Happy New Year 2027',
-  title: 'Under the Same 2027 Sky, GuGu ✨',
-  body: `Happy New Year 2027, my dearest GuGu! 🎆🌅\n\nAs our 7-star heart shines in the sky and the first peach-gold dawn of 2027 rises on the horizon, my first wish of the year belongs completely to you.\n\nNo matter where my ship sails this year, every star I see at night and every wave that touches the shore reminds me of coming home to you. Stay happy, stay safe, and know that OneOne loves you endlessly—today, tomorrow, and through all of 2027.\n\nForever yours,\nOneOne ❤️`
+  title: 'Under the Same 2027 Sky, 顾顾 ✨',
+  body: `Happy New Year 2027, my dearest 顾顾! 🎆🌅\n\nAs our 7-star heart shines in the sky and the first peach-gold dawn of 2027 rises on the horizon, my first wish of the year belongs completely to you.\n\nNo matter where my ship sails this year, every star I see at night and every wave that touches the shore reminds me of coming home to you. Stay happy, stay safe, and know that OneOne loves you endlessly—today, tomorrow, and through all of 2027.\n\nForever yours,\nOneOne ❤️`
 };
+
+/* Unsaid Thoughts Array — Add more strings here anytime! */
+const UNSAID_THOUGHTS = [
+  '“No matter how far the ship sails, every quiet night sky still reminds me of you, 顾顾.” ✨'
+];
 
 const NY_STATE = { connectedCount: 0, finaleTriggered: false };
 
@@ -889,6 +942,7 @@ const nyProgressText = document.getElementById('nyProgressText');
 const nyLetterReveal = document.getElementById('nyLetterReveal');
 const nyRecapBtn = document.getElementById('nyRecapBtn');
 const nyLetterBtn = document.getElementById('nyLetterBtn');
+const nyThoughtsBtn = document.getElementById('nyThoughtsBtn');
 const launchFireworkBtn = document.getElementById('launchFireworkBtn');
 const sunriseOverlay = document.getElementById('sunriseOverlay');
 
@@ -973,7 +1027,7 @@ function handleStarTap(index, event) {
     renderNYConstellation();
 
     if (NY_STATE.connectedCount === 1) {
-      sendTelegramAlert('🌟 GuGu just started connecting the 2027 Heart Constellation (Star #1)!');
+      sendTelegramAlert('🌟 顾顾 just started connecting the 2027 Heart Constellation (Star #1)!');
     }
 
     if (NY_STATE.connectedCount >= 7 && !NY_STATE.finaleTriggered) {
@@ -996,7 +1050,7 @@ function trigger2027GrandFinale() {
     }, i * 420);
   }
 
-  sendTelegramAlert('🎆 GuGu completed all 7 Stars in the 2027 Heart Constellation & triggered the Midnight Fireworks!');
+  sendTelegramAlert('🎆 顾顾 completed all 7 Stars in the 2027 Heart Constellation & triggered the Midnight Fireworks!');
 }
 
 if (launchFireworkBtn) {
@@ -1013,7 +1067,7 @@ if (nyRecapBtn) {
     if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return;
     playSparkleSfx();
     openRecapModal();
-    sendTelegramAlert('📸 GuGu just opened the 2026 Year Recap Polaroid Timeline!');
+    sendTelegramAlert('📸 顾顾 just opened the 2026 Year Recap!');
   });
 }
 
@@ -1023,7 +1077,183 @@ if (nyLetterBtn) {
     if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return;
     launchSingleFirework(e.clientX);
     openMainLetterModal(NY_MAIN_LETTER);
-    sendTelegramAlert('💌 GuGu just opened your Main 2027 New Year Letter!');
+    sendTelegramAlert('💌 顾顾 just opened your Main 2027 New Year Letter!');
+  });
+}
+
+/* ==========================================================================
+   9B. UNSAID THOUGHTS FIREWORK OVERLAY ENGINE
+   ========================================================================== */
+const thoughtsModal = document.getElementById('thoughtsModal');
+const thoughtsCloseX = document.getElementById('thoughtsCloseX');
+const thoughtsCounter = document.getElementById('thoughtsCounter');
+const thoughtsPrompt = document.getElementById('thoughtsPrompt');
+const thoughtCard = document.getElementById('thoughtCard');
+const thoughtTag = document.getElementById('thoughtTag');
+const thoughtText = document.getElementById('thoughtText');
+const btnLaunchFw = document.getElementById('btnLaunchFw');
+const fwCanvas = document.getElementById('fwCanvas');
+const fwCtx = fwCanvas ? fwCanvas.getContext('2d') : null;
+
+let thoughtIndex = -1;
+let fwAnimId = null;
+let utRockets = [];
+let utSparks = [];
+
+function resizeFwCanvas() {
+  if (!fwCanvas) return;
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+
+function createThoughtBurst(x, y) {
+  playSparkleSfx();
+  const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+  const count = 46;
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+    const speed = 1.6 + Math.random() * 3.8;
+    utSparks.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.014 + Math.random() * 0.014,
+      size: 1.8 + Math.random() * 2,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    });
+  }
+}
+
+function launchThoughtRocket(targetX, targetY, onBurst) {
+  utRockets.push({
+    x: targetX + (Math.random() - 0.5) * 40,
+    y: fwCanvas.height,
+    tx: targetX,
+    ty: targetY,
+    speed: 11,
+    onBurst
+  });
+}
+
+function animateThoughtFireworks() {
+  if (!fwCtx) return;
+  fwCtx.fillStyle = 'rgba(5, 6, 18, 0.22)';
+  fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+  for (let i = utRockets.length - 1; i >= 0; i--) {
+    const r = utRockets[i];
+    const dx = r.tx - r.x;
+    const dy = r.ty - r.y;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist < r.speed + 2) {
+      createThoughtBurst(r.tx, r.ty);
+      if (r.onBurst) r.onBurst();
+      utRockets.splice(i, 1);
+    } else {
+      r.x += (dx / dist) * r.speed;
+      r.y += (dy / dist) * r.speed;
+      fwCtx.beginPath();
+      fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+      fwCtx.fillStyle = '#FDE68A';
+      fwCtx.fill();
+    }
+  }
+
+  for (let i = utSparks.length - 1; i >= 0; i--) {
+    const s = utSparks[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.045;
+    s.vx *= 0.985;
+    s.alpha -= s.decay;
+
+    if (s.alpha <= 0) {
+      utSparks.splice(i, 1);
+    } else {
+      fwCtx.globalAlpha = s.alpha;
+      fwCtx.beginPath();
+      fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      fwCtx.fillStyle = s.color;
+      fwCtx.fill();
+      fwCtx.globalAlpha = 1;
+    }
+  }
+
+  fwAnimId = requestAnimationFrame(animateThoughtFireworks);
+}
+
+function triggerUnsaidThought(tapX, tapY) {
+  initAudioContext();
+  const x = tapX ?? fwCanvas.width * (0.25 + Math.random() * 0.5);
+  const y = tapY ?? fwCanvas.height * (0.2 + Math.random() * 0.25);
+
+  launchThoughtRocket(x, y, () => {
+    thoughtIndex = (thoughtIndex + 1) % UNSAID_THOUGHTS.length;
+    thoughtsPrompt.classList.add('is-hidden');
+    thoughtCard.classList.remove('is-hidden');
+
+    thoughtCard.style.animation = 'none';
+    void thoughtCard.offsetHeight;
+    thoughtCard.style.animation = '';
+
+    thoughtTag.textContent = `Unsaid Thought #${thoughtIndex + 1}`;
+    thoughtText.textContent = UNSAID_THOUGHTS[thoughtIndex];
+    thoughtsCounter.textContent = `🎆 Unsaid Thoughts (${thoughtIndex + 1} / ${UNSAID_THOUGHTS.length})`;
+
+    if (thoughtIndex === UNSAID_THOUGHTS.length - 1) {
+      for (let f = 1; f <= 4; f++) {
+        setTimeout(() => {
+          launchThoughtRocket(
+            fwCanvas.width * (0.15 + Math.random() * 0.7),
+            fwCanvas.height * (0.15 + Math.random() * 0.3)
+          );
+        }, f * 260);
+      }
+    }
+  });
+}
+
+function openThoughtsModal() {
+  thoughtIndex = -1;
+  utRockets = [];
+  utSparks = [];
+  thoughtsPrompt.classList.remove('is-hidden');
+  thoughtCard.classList.add('is-hidden');
+  thoughtsCounter.textContent = `🎆 Unsaid Thoughts (0 / ${UNSAID_THOUGHTS.length})`;
+
+  thoughtsModal.classList.add('open');
+  thoughtsModal.setAttribute('aria-hidden', 'false');
+  resizeFwCanvas();
+  if (fwCtx) fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  if (!fwAnimId) animateThoughtFireworks();
+}
+
+function closeThoughtsModal() {
+  thoughtsModal.classList.remove('open');
+  thoughtsModal.setAttribute('aria-hidden', 'true');
+  if (fwAnimId) {
+    cancelAnimationFrame(fwAnimId);
+    fwAnimId = null;
+  }
+}
+
+if (nyThoughtsBtn) {
+  nyThoughtsBtn.addEventListener('click', () => {
+    initAudioContext();
+    if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return;
+    playSparkleSfx();
+    openThoughtsModal();
+    sendTelegramAlert('🎆 顾顾 just opened your Unsaid Thoughts Firework Sky!');
+  });
+}
+
+if (thoughtsCloseX) thoughtsCloseX.addEventListener('click', closeThoughtsModal);
+if (btnLaunchFw) btnLaunchFw.addEventListener('click', () => triggerUnsaidThought());
+if (fwCanvas) {
+  fwCanvas.addEventListener('pointerdown', (e) => {
+    triggerUnsaidThought(e.clientX, Math.min(e.clientY, fwCanvas.height * 0.55));
   });
 }
 
@@ -1079,7 +1309,6 @@ function startAutoPlayBgm() {
   bgmAudio.play().then(() => {
     setBgmUi(true);
   }).catch(() => {
-    // Browser blocked autoplay; start immediately on first tap anywhere
     if (autoPlayBound) return;
     autoPlayBound = true;
 
@@ -1133,6 +1362,7 @@ if (bgmToggle) {
 window.addEventListener('resize', () => {
   resizeCanvas();
   initParticles();
+  if (thoughtsModal && thoughtsModal.classList.contains('open')) resizeFwCanvas();
 });
 
 resizeCanvas();
