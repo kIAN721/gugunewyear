@@ -1,6 +1,6 @@
 /* ==========================================================================
-   GUGUNEWYEAR - CLEAN ENGINE
-   Edit content easily in SECTION A (Letters, Thoughts, 18 Memories).
+   GUGUNEWYEAR - COMPLETE ENGINE
+   Edit all letters, Things Left Unsaid (+ voice note), and 18 memories in SECTION A.
    ========================================================================== */
 
 /* -------------------- SECTION A: EASY CONTENT EDITS -------------------- */
@@ -27,12 +27,36 @@ OneOne`
 
 const NY_MAIN_LETTER = {
   badge: '🎆 Happy New Year 2027',
-  title: 'Under the Same 2027 Sky, 顾顾 ✨',
-  body: `Happy New Year 2027, my dearest 顾顾! 🎆🌅\n\nAs our 7-star heart shines in the sky and the first peach-gold dawn of 2027 rises on the horizon, my first wish of the year belongs completely to you.\n\nNo matter where my ship sails this year, every star I see at night and every wave that touches the shore reminds me of coming home to you. Stay happy, stay safe, and know that OneOne loves you endlessly—today, tomorrow, and through all of 2027.\n\nForever yours,\nOneOne ❤️`
+  title: 'Happy New Year 2027, 顾顾 ✨',
+  body: `Happy New Year 2027, ကုကုလေး 🎆✨
+
+Even from out here on the ship, starting this year with you in mind still feels like the best part of my days. No matter how quiet texts get sometimes, I never take your warmth, your calls, or the time you give me for granted.
+
+Here’s to less stress, good sleep, exams going your way, and lots of real moments once I’m back in Yangon. Take your time with everything—no rush, no pressure—just know I’m always cheering for you.
+
+Forever in your corner,
+OneOne ❤️`
 };
 
-const UNSAID_THOUGHTS = [
-  '“No matter how far the ship sails, every quiet night sky still reminds me of you, 顾顾.” ✨'
+/*
+  Add as many items as you want here.
+  - Plain text only: { text: `...` }
+  - Text + Voice Message: { text: `...`, audio: 'audio/unsaid_voice.mp3' }
+*/
+const THINGS_LEFT_UNSAID = [
+  {
+    text: `“I really miss your random yapping on calls—the silence out here gets loud sometimes.” ✨`
+  },
+  {
+    text: `“Even when you don’t share photos or say much over text, I still notice how much you pay attention.” 🤍`
+  },
+  {
+    text: `“Counting down the months until I’m back in Yangon and can hand you things in person instead of through a screen.” 🌊`
+  },
+  {
+    text: `Here is a little voice message I wanted to leave for you—listen whenever you have a quiet minute 🎙️🤍`,
+    audio: 'audio/unsaid_voice.mp3'
+  }
 ];
 
 const RECAP_2026 = [
@@ -183,8 +207,10 @@ function playChime(pitchMultiplier = 1) {
     osc.frequency.setValueAtTime(523.25 * pitchMultiplier, audioCtx.currentTime);
     gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + 1.1);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 1.1);
   } catch (e) {}
 }
 
@@ -199,8 +225,10 @@ function playSparkleSfx() {
       osc.frequency.setValueAtTime(1046.5 + idx * 200, audioCtx.currentTime + delay);
       gain.gain.setValueAtTime(0.08, audioCtx.currentTime + delay);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + 0.3);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(audioCtx.currentTime + delay); osc.stop(audioCtx.currentTime + delay + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + 0.3);
     });
   } catch (e) {}
 }
@@ -253,7 +281,8 @@ function showToast(message) {
 function setupSecretDevBypass(buttonId, type) {
   const btn = document.getElementById(buttonId);
   if (!btn) return;
-  let tapCount = 0, tapTimeout = null;
+  let tapCount = 0;
+  let tapTimeout = null;
   btn.addEventListener('click', () => {
     initAudioContext();
     tapCount++;
@@ -303,7 +332,9 @@ function updateCountdowns() {
     const hintEl = document.getElementById('xmasStageHint');
     if (hintEl) hintEl.textContent = xmasReady ? '✨ Tap the Snowglobe to Enter Your Christmas Wonderland!' : '🔒 Waiting for Christmas Eve Midnight...';
     if (!xmasReady) {
-      XMAS_STATE.litCount = 0; XMAS_STATE.giftOpened = false; renderXmasOrnaments();
+      XMAS_STATE.litCount = 0;
+      XMAS_STATE.giftOpened = false;
+      renderXmasOrnaments();
       document.getElementById('xmasStageTree').classList.remove('active');
       document.getElementById('xmasStageGlobe').classList.add('active');
       document.getElementById('xmasHeaderCard').classList.remove('compact');
@@ -322,10 +353,13 @@ function updateCountdowns() {
     APP_STATE.nyUnlocked = nyReady;
     document.getElementById('nyStatusTag').textContent = nyReady ? '🎆 Happy New Year 2027! Unlocked' : 'Unlocks Jan 1, 2027';
     if (!nyReady) {
-      NY_STATE.connectedCount = 0; NY_STATE.finaleTriggered = false;
+      NY_STATE.connectedCount = 0;
+      NY_STATE.finaleTriggered = false;
       document.getElementById('nyHeaderCard').classList.remove('compact');
       document.getElementById('sunriseOverlay').classList.remove('visible');
-      closeMainLetterModal(); closeRecapModal(); closeThoughtsModal();
+      closeMainLetterModal();
+      closeRecapModal();
+      closeThoughtsModal();
     }
     renderNYConstellation();
   }
@@ -333,27 +367,78 @@ function updateCountdowns() {
 
 const canvas = document.getElementById('skyCanvas');
 const ctx = canvas.getContext('2d');
-let cw = 0, ch = 0;
-const snowflakes = [], skyStars = [], sparklerParticles = [], fireworkRockets = [], fireworkSparks = [];
-const FIREWORK_PALETTES = [['#FDE68A', '#F59E0B', '#FEF2F2'], ['#EF4444', '#FCA5A5', '#FDE68A'], ['#F59E0B', '#EF4444', '#FFFBEB']];
+let cw = 0;
+let ch = 0;
+const snowflakes = [];
+const skyStars = [];
+const sparklerParticles = [];
+const fireworkRockets = [];
+const fireworkSparks = [];
+const FIREWORK_PALETTES = [
+  ['#FDE68A', '#F59E0B', '#FEF2F2'],
+  ['#EF4444', '#FCA5A5', '#FDE68A'],
+  ['#F59E0B', '#EF4444', '#FFFBEB']
+];
 
 function resizeCanvas() {
-  cw = window.innerWidth; ch = window.innerHeight;
-  canvas.width = cw * window.devicePixelRatio; canvas.height = ch * window.devicePixelRatio;
+  cw = window.innerWidth;
+  ch = window.innerHeight;
+  canvas.width = cw * window.devicePixelRatio;
+  canvas.height = ch * window.devicePixelRatio;
   ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
 }
 
 function initParticles() {
-  snowflakes.length = 0; skyStars.length = 0;
-  for (let i = 0; i < 60; i++) snowflakes.push({ x: Math.random() * cw, y: Math.random() * ch, r: Math.random() * 2.5 + 1, speedY: Math.random() * 0.65 + 0.35, driftX: (Math.random() - 0.5) * 0.4, alpha: Math.random() * 0.65 + 0.25 });
-  for (let i = 0; i < 85; i++) skyStars.push({ x: Math.random() * cw, y: Math.random() * ch, r: Math.random() * 1.8 + 0.5, baseAlpha: Math.random() * 0.6 + 0.25, phase: Math.random() * Math.PI * 2, twinkleSpeed: Math.random() * 0.03 + 0.01 });
+  snowflakes.length = 0;
+  skyStars.length = 0;
+  for (let i = 0; i < 60; i++) {
+    snowflakes.push({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: Math.random() * 2.5 + 1,
+      speedY: Math.random() * 0.65 + 0.35,
+      driftX: (Math.random() - 0.5) * 0.4,
+      alpha: Math.random() * 0.65 + 0.25
+    });
+  }
+  for (let i = 0; i < 85; i++) {
+    skyStars.push({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: Math.random() * 1.8 + 0.5,
+      baseAlpha: Math.random() * 0.6 + 0.25,
+      phase: Math.random() * Math.PI * 2,
+      twinkleSpeed: Math.random() * 0.03 + 0.01
+    });
+  }
+}
+
+function spawnSparkler(x, y) {
+  for (let i = 0; i < 2; i++) {
+    sparklerParticles.push({
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 1.6,
+      vy: (Math.random() - 0.5) * 1.6 + 0.3,
+      r: Math.random() * 2.2 + 0.8,
+      alpha: 1,
+      color: Math.random() > 0.35 ? '#FDE68A' : '#FCA5A5'
+    });
+  }
 }
 
 function launchSingleFirework(customX) {
   const startX = customX || cw * (0.2 + Math.random() * 0.6);
   const targetY = ch * (0.14 + Math.random() * 0.32);
   const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
-  fireworkRockets.push({ x: startX, y: ch, vx: (Math.random() - 0.5) * 1.4, vy: -(Math.random() * 3.5 + 7.2), targetY, palette });
+  fireworkRockets.push({
+    x: startX,
+    y: ch,
+    vx: (Math.random() - 0.5) * 1.4,
+    vy: -(Math.random() * 3.5 + 7.2),
+    targetY,
+    palette
+  });
 }
 
 function explodeFirework(x, y, palette) {
@@ -361,48 +446,106 @@ function explodeFirework(x, y, palette) {
   for (let i = 0; i < 40; i++) {
     const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.15;
     const speed = Math.random() * 3.8 + 1.2;
-    fireworkSparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 2.2 + 1, alpha: 1, decay: Math.random() * 0.015 + 0.012, color: palette[Math.floor(Math.random() * palette.length)] });
+    fireworkSparks.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      r: Math.random() * 2.2 + 1,
+      alpha: 1,
+      decay: Math.random() * 0.015 + 0.012,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    });
   }
 }
 
 function renderCanvas() {
   ctx.clearRect(0, 0, cw, ch);
+
   if (APP_STATE.activeScene === 'christmas') {
     for (const f of snowflakes) {
-      f.y += f.speedY; f.x += f.driftX + Math.sin(f.y * 0.015) * 0.25;
+      f.y += f.speedY;
+      f.x += f.driftX + Math.sin(f.y * 0.015) * 0.25;
       if (f.y > ch + 10) { f.y = -10; f.x = Math.random() * cw; }
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 251, 235, ${f.alpha})`; ctx.fill();
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 251, 235, ${f.alpha})`;
+      ctx.fill();
     }
   } else {
     for (const s of skyStars) {
       s.phase += s.twinkleSpeed;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(253, 230, 138, ${Math.max(0.1, s.baseAlpha + Math.sin(s.phase) * 0.25)})`; ctx.fill();
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(253, 230, 138, ${Math.max(0.1, s.baseAlpha + Math.sin(s.phase) * 0.25)})`;
+      ctx.fill();
     }
   }
+
+  for (let i = sparklerParticles.length - 1; i >= 0; i--) {
+    const p = sparklerParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.alpha -= 0.032;
+    if (p.alpha <= 0) { sparklerParticles.splice(i, 1); continue; }
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
   for (let i = fireworkRockets.length - 1; i >= 0; i--) {
     const r = fireworkRockets[i];
-    r.x += r.vx; r.y += r.vy; r.vy += 0.06;
-    ctx.beginPath(); ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2); ctx.fillStyle = '#FFFBEB'; ctx.fill();
-    if (r.y <= r.targetY || r.vy >= 0) { explodeFirework(r.x, r.y, r.palette); fireworkRockets.splice(i, 1); }
+    r.x += r.vx;
+    r.y += r.vy;
+    r.vy += 0.06;
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFBEB';
+    ctx.fill();
+    if (r.y <= r.targetY || r.vy >= 0) {
+      explodeFirework(r.x, r.y, r.palette);
+      fireworkRockets.splice(i, 1);
+    }
   }
+
   for (let i = fireworkSparks.length - 1; i >= 0; i--) {
     const sp = fireworkSparks[i];
-    sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.045; sp.vx *= 0.985; sp.alpha -= sp.decay;
+    sp.x += sp.vx;
+    sp.y += sp.vy;
+    sp.vy += 0.045;
+    sp.vx *= 0.985;
+    sp.alpha -= sp.decay;
     if (sp.alpha <= 0) { fireworkSparks.splice(i, 1); continue; }
-    ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-    ctx.fillStyle = sp.color; ctx.globalAlpha = Math.max(0, sp.alpha); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+    ctx.fillStyle = sp.color;
+    ctx.globalAlpha = Math.max(0, sp.alpha);
+    ctx.fill();
+    ctx.globalAlpha = 1;
   }
+
   requestAnimationFrame(renderCanvas);
 }
 
+window.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'mouse' && e.buttons === 0) return;
+  spawnSparkler(e.clientX, e.clientY);
+}, { passive: true });
+
 /* -------------------- SECTION D: TELEGRAM, LETTER & RECAP -------------------- */
-const TELEGRAM_CONFIG = { botToken: "8832112215:AAGga3nuyOUKmOcTPjLs1FcU8zS9Rf7QCrc", chatId: "1694644020" };
+const TELEGRAM_CONFIG = {
+  botToken: "8832112215:AAGga3nuyOUKmOcTPjLs1FcU8zS9Rf7QCrc",
+  chatId: "1694644020"
+};
+
 function sendTelegramAlert(eventText) {
   if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) return;
   fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: TELEGRAM_CONFIG.chatId, text: `✨ [gugunewyear]\n${eventText}` })
   }).catch(() => {});
 }
@@ -412,12 +555,15 @@ function openMainLetterModal(letterData) {
   document.getElementById('letterBadge').textContent = letterData.badge;
   document.getElementById('letterTitle').textContent = letterData.title;
   const body = document.getElementById('letterBody');
-  body.textContent = letterData.body; body.scrollTop = 0;
-  letterModal.classList.add('open'); letterModal.setAttribute('aria-hidden', 'false');
+  body.textContent = letterData.body;
+  body.scrollTop = 0;
+  letterModal.classList.add('open');
+  letterModal.setAttribute('aria-hidden', 'false');
   switchBgmTrack('letter');
 }
 function closeMainLetterModal() {
-  letterModal.classList.remove('open'); letterModal.setAttribute('aria-hidden', 'true');
+  letterModal.classList.remove('open');
+  letterModal.setAttribute('aria-hidden', 'true');
   switchBgmTrack(APP_STATE.activeScene);
 }
 document.getElementById('letterCloseX').addEventListener('click', closeMainLetterModal);
@@ -450,7 +596,9 @@ function renderRecapGrid() {
     const video = isVideoFile(item.photo);
     card.innerHTML = `
       <div class="recap-thumb-media">
-        ${video ? `<video src="${item.photo}" muted playsinline preload="metadata"></video><span class="video-badge">🎬</span>` : `<img src="${item.photo}" alt="${item.title}" loading="lazy" />`}
+        ${video
+          ? `<video src="${item.photo}" muted playsinline preload="metadata"></video><span class="video-badge">🎬</span>`
+          : `<img src="${item.photo}" alt="${item.title}" loading="lazy" />`}
       </div>
       <div class="recap-thumb-title">${item.title}</div>
     `;
@@ -464,17 +612,22 @@ function renderRecapGrid() {
 function renderRecapSlide() {
   const item = RECAP_2026[recapIndex];
   const video = isVideoFile(item.photo);
-  recapVideo.pause(); recapVideo.removeAttribute('src');
+  recapVideo.pause();
+  recapVideo.removeAttribute('src');
   document.getElementById('recapCounter').textContent = `${recapIndex + 1} / ${RECAP_2026.length}`;
   document.getElementById('recapDate').textContent = item.date;
   document.getElementById('recapTitle').textContent = item.title;
   document.getElementById('recapCaption').textContent = item.caption;
   if (video) {
-    recapImg.classList.add('is-hidden'); recapVideo.classList.remove('is-hidden');
-    recapVideo.src = item.photo; recapVideo.load();
+    recapImg.classList.add('is-hidden');
+    recapVideo.classList.remove('is-hidden');
+    recapVideo.src = item.photo;
+    recapVideo.load();
   } else {
-    recapVideo.classList.add('is-hidden'); recapImg.classList.remove('is-hidden');
-    recapImg.src = item.photo; recapImg.alt = item.title;
+    recapVideo.classList.add('is-hidden');
+    recapImg.classList.remove('is-hidden');
+    recapImg.src = item.photo;
+    recapImg.alt = item.title;
   }
   recapPrev.disabled = recapIndex === 0;
   recapNext.disabled = recapIndex === RECAP_2026.length - 1;
@@ -482,25 +635,34 @@ function renderRecapSlide() {
 }
 
 function openRecapDetail(index) {
-  recapIndex = index; renderRecapSlide();
-  recapGridView.classList.add('is-hidden'); recapDetailView.classList.remove('is-hidden');
+  recapIndex = index;
+  renderRecapSlide();
+  recapGridView.classList.add('is-hidden');
+  recapDetailView.classList.remove('is-hidden');
 }
 function backToRecapGrid() {
-  recapVideo.pause(); recapDetailView.classList.add('is-hidden'); recapGridView.classList.remove('is-hidden');
+  recapVideo.pause();
+  recapDetailView.classList.add('is-hidden');
+  recapGridView.classList.remove('is-hidden');
   updateRecapScrollHint();
 }
 function openRecapModal() {
-  renderRecapGrid(); recapDetailView.classList.add('is-hidden'); recapGridView.classList.remove('is-hidden');
-  recapModal.classList.add('open'); recapModal.setAttribute('aria-hidden', 'false');
+  renderRecapGrid();
+  recapDetailView.classList.add('is-hidden');
+  recapGridView.classList.remove('is-hidden');
+  recapModal.classList.add('open');
+  recapModal.setAttribute('aria-hidden', 'false');
   switchBgmTrack('recap');
 }
 function closeRecapModal() {
-  recapVideo.pause(); recapModal.classList.remove('open'); recapModal.setAttribute('aria-hidden', 'true');
+  recapVideo.pause();
+  recapModal.classList.remove('open');
+  recapModal.setAttribute('aria-hidden', 'true');
   switchBgmTrack(APP_STATE.activeScene);
 }
 
 recapGridContainer.addEventListener('scroll', updateRecapScrollHint, { passive: true });
-recapVideo.addEventListener('play', () => pauseBgmForVideo());
+recapVideo.addEventListener('play', () => pauseBgmForMedia());
 document.getElementById('recapCloseX').addEventListener('click', closeRecapModal);
 document.getElementById('recapDetailCloseX').addEventListener('click', closeRecapModal);
 document.getElementById('recapBackToGrid').addEventListener('click', backToRecapGrid);
@@ -534,88 +696,129 @@ const snowglobeBtn = document.getElementById('snowglobeBtn');
 const ornamentsLayer = document.getElementById('ornamentsLayer');
 
 function initGlobeInnerSnow() {
-  const c = document.getElementById('globeInnerSnow'); c.innerHTML = '';
+  const c = document.getElementById('globeInnerSnow');
+  c.innerHTML = '';
   for (let i = 0; i < 20; i++) {
-    const f = document.createElement('span'); f.className = 'globe-flake';
-    f.style.left = `${Math.random() * 88 + 6}%`; f.style.animationDelay = `${Math.random() * 3}s`;
-    f.style.animationDuration = `${Math.random() * 1.6 + 2.2}s`; c.appendChild(f);
+    const f = document.createElement('span');
+    f.className = 'globe-flake';
+    f.style.left = `${Math.random() * 88 + 6}%`;
+    f.style.animationDelay = `${Math.random() * 3}s`;
+    f.style.animationDuration = `${Math.random() * 1.6 + 2.2}s`;
+    c.appendChild(f);
   }
 }
 
 snowglobeBtn.addEventListener('click', () => {
-  initAudioContext(); playSparkleSfx();
-  snowglobeBtn.classList.remove('shake'); void snowglobeBtn.offsetWidth; snowglobeBtn.classList.add('shake');
-  if (!APP_STATE.xmasUnlocked) { showToast('❄️ Wait until Christmas Eve midnight to step inside the Snowglobe!'); return; }
+  initAudioContext();
+  playSparkleSfx();
+  snowglobeBtn.classList.remove('shake');
+  void snowglobeBtn.offsetWidth;
+  snowglobeBtn.classList.add('shake');
+  if (!APP_STATE.xmasUnlocked) {
+    showToast('❄️ Wait until Christmas Eve midnight to step inside the Snowglobe!');
+    return;
+  }
   snowglobeBtn.classList.add('zoom-into-tree');
   setTimeout(() => {
-    xmasStageGlobe.classList.remove('active'); xmasStageTree.classList.add('active');
-    document.getElementById('xmasHeaderCard').classList.add('compact'); snowglobeBtn.classList.remove('zoom-into-tree');
+    xmasStageGlobe.classList.remove('active');
+    xmasStageTree.classList.add('active');
+    document.getElementById('xmasHeaderCard').classList.add('compact');
+    snowglobeBtn.classList.remove('zoom-into-tree');
   }, 450);
 });
 
 document.getElementById('backToGlobeBtn').addEventListener('click', () => {
-  xmasStageTree.classList.remove('active'); xmasStageGlobe.classList.add('active');
+  xmasStageTree.classList.remove('active');
+  xmasStageGlobe.classList.add('active');
   document.getElementById('xmasHeaderCard').classList.remove('compact');
 });
 
 function renderXmasOrnaments() {
   ornamentsLayer.innerHTML = '';
   XMAS_ORNAMENTS.forEach((item, index) => {
-    const btn = document.createElement('button'); btn.className = 'ornament-node';
+    const btn = document.createElement('button');
+    btn.className = 'ornament-node';
     if (item.isStar) btn.classList.add('is-star-topper');
     if (index < XMAS_STATE.litCount) btn.classList.add('lit');
     else if (index === XMAS_STATE.litCount) btn.classList.add('next-up');
-    btn.style.left = `${item.x}%`; btn.style.top = `${item.y}%`;
+    btn.style.left = `${item.x}%`;
+    btn.style.top = `${item.y}%`;
     btn.innerHTML = item.isStar ? '⭐' : item.id;
     btn.addEventListener('click', () => {
-      initAudioContext(); if (!APP_STATE.xmasUnlocked) return;
-      if (index > XMAS_STATE.litCount) { showToast(`🎄 Tap Ornament #${XMAS_STATE.litCount + 1} first!`); return; }
+      initAudioContext();
+      if (!APP_STATE.xmasUnlocked) return;
+      if (index > XMAS_STATE.litCount) {
+        showToast(`🎄 Tap Ornament #${XMAS_STATE.litCount + 1} first!`);
+        return;
+      }
       playChime(1.0 + index * 0.1);
       if (index === XMAS_STATE.litCount) {
-        XMAS_STATE.litCount++; renderXmasOrnaments();
-        if (XMAS_STATE.litCount === 7) { playCelebrationChord(); showToast('🎄 Tree is glowing! Tap your Christmas Gift below!'); }
+        XMAS_STATE.litCount++;
+        renderXmasOrnaments();
+        if (XMAS_STATE.litCount === 7) {
+          playCelebrationChord();
+          showToast('🎄 Tree is glowing! Tap your Christmas Gift below!');
+        }
       }
     });
     ornamentsLayer.appendChild(btn);
   });
-  document.getElementById('xmasProgressText').textContent = XMAS_STATE.litCount >= 7 ? '✨ All 7 Ornaments Lit!' : `Light the 7 Ornaments (${XMAS_STATE.litCount} / 7)`;
+  document.getElementById('xmasProgressText').textContent = XMAS_STATE.litCount >= 7
+    ? '✨ All 7 Ornaments Lit!'
+    : `Light the 7 Ornaments (${XMAS_STATE.litCount} / 7)`;
   document.getElementById('xmasGiftContainer').classList.toggle('unlocked', XMAS_STATE.litCount >= 7);
 }
 
 document.getElementById('xmasGiftBtn').addEventListener('click', () => {
-  initAudioContext(); if (!APP_STATE.xmasUnlocked || XMAS_STATE.litCount < 7) return;
-  playCelebrationChord(); XMAS_STATE.giftOpened = true;
+  initAudioContext();
+  if (!APP_STATE.xmasUnlocked || XMAS_STATE.litCount < 7) return;
+  playCelebrationChord();
+  XMAS_STATE.giftOpened = true;
   document.getElementById('giftBoxEmoji').textContent = '💝';
   document.getElementById('giftBoxLabel').textContent = 'Open Christmas Letter Again';
   openMainLetterModal(XMAS_MAIN_LETTER);
   sendTelegramAlert('🎁 顾顾 just unwrapped her Christmas Gift & opened your Christmas Letter!');
 });
 
-const NY_STARS = [{ id: 1, x: 50, y: 84 }, { id: 2, x: 20, y: 56 }, { id: 3, x: 18, y: 28 }, { id: 4, x: 36, y: 16 }, { id: 5, x: 64, y: 16 }, { id: 6, x: 82, y: 28 }, { id: 7, x: 80, y: 56 }];
-const HEART_CURVE_PATHS = ['M 50 84 Q 32 72 20 56', 'M 20 56 Q 10 42 18 28', 'M 18 28 Q 25 14 36 16', 'M 36 16 Q 46 18 50 32 Q 54 18 64 16', 'M 64 16 Q 75 14 82 28', 'M 82 28 Q 90 42 80 56', 'M 80 56 Q 68 72 50 84'];
+const NY_STARS = [
+  { id: 1, x: 50, y: 84 }, { id: 2, x: 20, y: 56 }, { id: 3, x: 18, y: 28 },
+  { id: 4, x: 36, y: 16 }, { id: 5, x: 64, y: 16 }, { id: 6, x: 82, y: 28 },
+  { id: 7, x: 80, y: 56 }
+];
+const HEART_CURVE_PATHS = [
+  'M 50 84 Q 32 72 20 56', 'M 20 56 Q 10 42 18 28', 'M 18 28 Q 25 14 36 16',
+  'M 36 16 Q 46 18 50 32 Q 54 18 64 16', 'M 64 16 Q 75 14 82 28',
+  'M 82 28 Q 90 42 80 56', 'M 80 56 Q 68 72 50 84'
+];
 const NY_STATE = { connectedCount: 0, finaleTriggered: false };
 const starsLayer = document.getElementById('starsLayer');
 const constellationLinesGroup = document.getElementById('constellationLinesGroup');
 
 function renderNYConstellation() {
-  starsLayer.innerHTML = ''; constellationLinesGroup.innerHTML = '';
+  starsLayer.innerHTML = '';
+  constellationLinesGroup.innerHTML = '';
   const segments = NY_STATE.connectedCount >= 7 ? HEART_CURVE_PATHS.length : Math.max(0, NY_STATE.connectedCount - 1);
   for (let i = 0; i < segments; i++) {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', HEART_CURVE_PATHS[i]); p.setAttribute('class', 'constellation-path');
+    p.setAttribute('d', HEART_CURVE_PATHS[i]);
+    p.setAttribute('class', 'constellation-path');
     constellationLinesGroup.appendChild(p);
   }
   NY_STARS.forEach((star, index) => {
-    const btn = document.createElement('button'); btn.className = 'star-node';
+    const btn = document.createElement('button');
+    btn.className = 'star-node';
     if (index < NY_STATE.connectedCount) btn.classList.add('connected');
     else if (APP_STATE.nyUnlocked && index === NY_STATE.connectedCount) btn.classList.add('next-up');
-    btn.style.left = `${star.x}%`; btn.style.top = `${star.y}%`;
+    btn.style.left = `${star.x}%`;
+    btn.style.top = `${star.y}%`;
     btn.innerHTML = index === 6 ? '💖' : `✦${star.id}`;
     btn.addEventListener('click', () => handleStarTap(index));
     starsLayer.appendChild(btn);
   });
   const isDone = APP_STATE.nyUnlocked && NY_STATE.connectedCount >= 7;
-  document.getElementById('nyProgressText').textContent = !APP_STATE.nyUnlocked ? '🔒 Unlocks at 2027 Midnight (0 / 7 Stars)' : isDone ? '🎆 Our 2027 Heart is Complete!' : `Connect the 7 Stars (${NY_STATE.connectedCount} / 7)`;
+  document.getElementById('nyProgressText').textContent = !APP_STATE.nyUnlocked
+    ? '🔒 Unlocks at 2027 Midnight (0 / 7 Stars)'
+    : isDone ? '🎆 Our 2027 Heart is Complete!' : `Connect the 7 Stars (${NY_STATE.connectedCount} / 7)`;
   document.getElementById('heartPolygonFill').classList.toggle('complete', isDone);
   document.getElementById('nyLetterReveal').classList.toggle('unlocked', isDone);
   document.getElementById('launchFireworkBtn').hidden = !isDone;
@@ -623,14 +826,23 @@ function renderNYConstellation() {
 
 function handleStarTap(index) {
   initAudioContext();
-  if (!APP_STATE.nyUnlocked) { showToast('🌟 Wait until 2027 Midnight to connect our stars!'); return; }
-  if (index > NY_STATE.connectedCount) { showToast(`✨ Tap Star #${NY_STATE.connectedCount + 1} next!`); return; }
-  playChime(1.0 + index * 0.12); document.getElementById('nyHeaderCard').classList.add('compact');
+  if (!APP_STATE.nyUnlocked) {
+    showToast('🌟 Wait until 2027 Midnight to connect our stars!');
+    return;
+  }
+  if (index > NY_STATE.connectedCount) {
+    showToast(`✨ Tap Star #${NY_STATE.connectedCount + 1} next!`);
+    return;
+  }
+  playChime(1.0 + index * 0.12);
+  document.getElementById('nyHeaderCard').classList.add('compact');
   if (index === NY_STATE.connectedCount) {
-    NY_STATE.connectedCount++; renderNYConstellation();
+    NY_STATE.connectedCount++;
+    renderNYConstellation();
     if (NY_STATE.connectedCount === 1) sendTelegramAlert('🌟 顾顾 just started connecting the 2027 Heart Constellation!');
     if (NY_STATE.connectedCount >= 7 && !NY_STATE.finaleTriggered) {
-      NY_STATE.finaleTriggered = true; playCelebrationChord();
+      NY_STATE.finaleTriggered = true;
+      playCelebrationChord();
       document.getElementById('sunriseOverlay').classList.add('visible');
       for (let i = 0; i < 6; i++) setTimeout(() => launchSingleFirework(), i * 400);
       sendTelegramAlert('🎆 顾顾 completed all 7 Stars in the 2027 Heart Constellation!');
@@ -642,100 +854,224 @@ document.getElementById('launchFireworkBtn').addEventListener('click', () => { i
 document.getElementById('nyRecapBtn').addEventListener('click', () => { initAudioContext(); if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return; playSparkleSfx(); openRecapModal(); sendTelegramAlert('📸 顾顾 just opened the 2026 Year Recap!'); });
 document.getElementById('nyLetterBtn').addEventListener('click', () => { initAudioContext(); if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return; launchSingleFirework(); openMainLetterModal(NY_MAIN_LETTER); sendTelegramAlert('💌 顾顾 just opened your Main 2027 New Year Letter!'); });
 
-/* Unsaid Thoughts */
+/* -------------------- THINGS LEFT UNSAID (SCROLLABLE + VOICE) -------------------- */
 const thoughtsModal = document.getElementById('thoughtsModal');
+const thoughtCard = document.getElementById('thoughtCard');
+const thoughtScrollBody = document.getElementById('thoughtScrollBody');
+const thoughtAudioWrap = document.getElementById('thoughtAudioWrap');
+const thoughtAudio = document.getElementById('thoughtAudio');
 const fwCanvas = document.getElementById('fwCanvas');
 const fwCtx = fwCanvas.getContext('2d');
-let thoughtIndex = -1, fwAnimId = null, utRockets = [], utSparks = [];
+let thoughtIndex = -1;
+let fwAnimId = null;
+let utRockets = [];
+let utSparks = [];
 
-function resizeFwCanvas() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
+function resizeFwCanvas() {
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+
 function createThoughtBurst(x, y) {
   playSparkleSfx();
   const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
   for (let i = 0; i < 44; i++) {
     const angle = (Math.PI * 2 * i) / 44 + (Math.random() - 0.5) * 0.2;
     const speed = 1.6 + Math.random() * 3.8;
-    utSparks.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, decay: 0.014 + Math.random() * 0.014, size: 1.8 + Math.random() * 2, color: palette[Math.floor(Math.random() * palette.length)] });
+    utSparks.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.014 + Math.random() * 0.014,
+      size: 1.8 + Math.random() * 2,
+      color: palette[Math.floor(Math.random() * palette.length)]
+    });
   }
 }
+
 function animateThoughtFireworks() {
-  fwCtx.fillStyle = 'rgba(5, 6, 18, 0.22)'; fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+  fwCtx.fillStyle = 'rgba(5, 6, 18, 0.22)';
+  fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+
   for (let i = utRockets.length - 1; i >= 0; i--) {
-    const r = utRockets[i], dx = r.tx - r.x, dy = r.ty - r.y, dist = Math.hypot(dx, dy);
-    if (dist < r.speed + 2) { createThoughtBurst(r.tx, r.ty); if (r.onBurst) r.onBurst(); utRockets.splice(i, 1); }
-    else { r.x += (dx / dist) * r.speed; r.y += (dy / dist) * r.speed; fwCtx.beginPath(); fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2); fwCtx.fillStyle = '#FDE68A'; fwCtx.fill(); }
+    const r = utRockets[i];
+    const dx = r.tx - r.x;
+    const dy = r.ty - r.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < r.speed + 2) {
+      createThoughtBurst(r.tx, r.ty);
+      if (r.onBurst) r.onBurst();
+      utRockets.splice(i, 1);
+    } else {
+      r.x += (dx / dist) * r.speed;
+      r.y += (dy / dist) * r.speed;
+      fwCtx.beginPath();
+      fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+      fwCtx.fillStyle = '#FDE68A';
+      fwCtx.fill();
+    }
   }
+
   for (let i = utSparks.length - 1; i >= 0; i--) {
-    const s = utSparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.045; s.vx *= 0.985; s.alpha -= s.decay;
+    const s = utSparks[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.045;
+    s.vx *= 0.985;
+    s.alpha -= s.decay;
     if (s.alpha <= 0) utSparks.splice(i, 1);
-    else { fwCtx.globalAlpha = s.alpha; fwCtx.beginPath(); fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2); fwCtx.fillStyle = s.color; fwCtx.fill(); fwCtx.globalAlpha = 1; }
+    else {
+      fwCtx.globalAlpha = s.alpha;
+      fwCtx.beginPath();
+      fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      fwCtx.fillStyle = s.color;
+      fwCtx.fill();
+      fwCtx.globalAlpha = 1;
+    }
   }
   fwAnimId = requestAnimationFrame(animateThoughtFireworks);
 }
+
+function stopThoughtVoice() {
+  thoughtAudio.pause();
+  thoughtAudio.currentTime = 0;
+}
+
 function triggerUnsaidThought(tapX, tapY) {
   initAudioContext();
+  stopThoughtVoice();
   const x = tapX ?? fwCanvas.width * (0.25 + Math.random() * 0.5);
   const y = tapY ?? fwCanvas.height * (0.2 + Math.random() * 0.25);
-  utRockets.push({ x, y: fwCanvas.height, tx: x, ty: y, speed: 18, onBurst: () => {
-    thoughtIndex = (thoughtIndex + 1) % UNSAID_THOUGHTS.length;
-    document.getElementById('thoughtsPrompt').classList.add('is-hidden');
-    const card = document.getElementById('thoughtCard'); card.classList.remove('is-hidden');
-    document.getElementById('thoughtTag').textContent = `Unsaid Thought #${thoughtIndex + 1}`;
-    document.getElementById('thoughtText').textContent = UNSAID_THOUGHTS[thoughtIndex];
-    document.getElementById('thoughtsCounter').textContent = `🎆 Unsaid Thoughts (${thoughtIndex + 1} / ${UNSAID_THOUGHTS.length})`;
-  }});
+
+  utRockets.push({
+    x, y: fwCanvas.height, tx: x, ty: y, speed: 18,
+    onBurst: () => {
+      thoughtIndex = (thoughtIndex + 1) % THINGS_LEFT_UNSAID.length;
+      const item = THINGS_LEFT_UNSAID[thoughtIndex];
+      const textVal = typeof item === 'string' ? item : (item.text || '');
+      const audioVal = typeof item === 'object' ? item.audio : '';
+
+      document.getElementById('thoughtsPrompt').classList.add('is-hidden');
+      thoughtCard.classList.remove('is-hidden');
+      document.getElementById('thoughtTag').textContent = `Things Left Unsaid #${thoughtIndex + 1}`;
+      document.getElementById('thoughtText').textContent = textVal;
+      thoughtScrollBody.scrollTop = 0;
+
+      if (audioVal) {
+        thoughtAudio.src = audioVal;
+        thoughtAudio.load();
+        thoughtAudioWrap.classList.remove('is-hidden');
+      } else {
+        thoughtAudio.removeAttribute('src');
+        thoughtAudioWrap.classList.add('is-hidden');
+      }
+
+      document.getElementById('thoughtsCounter').textContent = `🎆 Things Left Unsaid (${thoughtIndex + 1} / ${THINGS_LEFT_UNSAID.length})`;
+    }
+  });
 }
+
 function openThoughtsModal() {
-  thoughtIndex = -1; utRockets = []; utSparks = [];
+  thoughtIndex = -1;
+  utRockets = [];
+  utSparks = [];
+  stopThoughtVoice();
+  thoughtAudioWrap.classList.add('is-hidden');
   document.getElementById('thoughtsPrompt').classList.remove('is-hidden');
-  document.getElementById('thoughtCard').classList.add('is-hidden');
-  document.getElementById('thoughtsCounter').textContent = `🎆 Unsaid Thoughts (0 / ${UNSAID_THOUGHTS.length})`;
-  thoughtsModal.classList.add('open'); thoughtsModal.setAttribute('aria-hidden', 'false');
-  resizeFwCanvas(); fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  thoughtCard.classList.add('is-hidden');
+  document.getElementById('thoughtsCounter').textContent = `🎆 Things Left Unsaid (0 / ${THINGS_LEFT_UNSAID.length})`;
+  thoughtsModal.classList.add('open');
+  thoughtsModal.setAttribute('aria-hidden', 'false');
+  resizeFwCanvas();
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
   if (!fwAnimId) animateThoughtFireworks();
 }
+
 function closeThoughtsModal() {
-  thoughtsModal.classList.remove('open'); thoughtsModal.setAttribute('aria-hidden', 'true');
+  stopThoughtVoice();
+  thoughtsModal.classList.remove('open');
+  thoughtsModal.setAttribute('aria-hidden', 'true');
   if (fwAnimId) { cancelAnimationFrame(fwAnimId); fwAnimId = null; }
 }
-document.getElementById('nyThoughtsBtn').addEventListener('click', () => { initAudioContext(); if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return; playSparkleSfx(); openThoughtsModal(); sendTelegramAlert('🎆 顾顾 just opened your Unsaid Thoughts Firework Sky!'); });
+
+thoughtAudio.addEventListener('play', () => pauseBgmForMedia());
+document.getElementById('nyThoughtsBtn').addEventListener('click', () => {
+  initAudioContext();
+  if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return;
+  playSparkleSfx();
+  openThoughtsModal();
+  sendTelegramAlert('🎆 顾顾 just opened Things Left Unsaid!');
+});
 document.getElementById('thoughtsCloseX').addEventListener('click', closeThoughtsModal);
 document.getElementById('btnLaunchFw').addEventListener('click', () => triggerUnsaidThought());
 fwCanvas.addEventListener('pointerdown', (e) => triggerUnsaidThought(e.clientX, Math.min(e.clientY, fwCanvas.height * 0.55)));
 
 /* -------------------- SECTION F: 4-TRACK BGM & INIT -------------------- */
-const BGM_TRACKS = { christmas: 'audio/xmas.mp3', newyear: 'audio/newyear.mp3', recap: 'audio/recap.mp3', letter: 'audio/letter.mp3' };
-const bgmAudio = new Audio(); bgmAudio.loop = true; bgmAudio.volume = 0.5;
+const BGM_TRACKS = {
+  christmas: 'audio/xmas.mp3',
+  newyear: 'audio/newyear.mp3',
+  recap: 'audio/recap.mp3',
+  letter: 'audio/letter.mp3'
+};
+const bgmAudio = new Audio();
+bgmAudio.loop = true;
+bgmAudio.volume = 0.5;
 const bgmIcon = document.getElementById('bgmIcon');
-let isBgmEnabled = false, currentTrackKey = '', autoPlayBound = false;
+let isBgmEnabled = false;
+let currentTrackKey = '';
+let autoPlayBound = false;
 
-function setBgmUi(playing) { isBgmEnabled = playing; bgmIcon.textContent = playing ? '🎵' : '🔇'; }
+function setBgmUi(playing) {
+  isBgmEnabled = playing;
+  bgmIcon.textContent = playing ? '🎵' : '🔇';
+}
 function switchBgmTrack(trackKey) {
   const nextSrc = BGM_TRACKS[trackKey];
   if (!nextSrc || (currentTrackKey === trackKey && bgmAudio.src)) return;
-  currentTrackKey = trackKey; bgmAudio.src = nextSrc; bgmAudio.load();
+  currentTrackKey = trackKey;
+  bgmAudio.src = nextSrc;
+  bgmAudio.load();
   if (isBgmEnabled) bgmAudio.play().catch(() => {});
 }
 function startAutoPlayBgm() {
   const key = currentTrackKey || APP_STATE.activeScene;
   if (!bgmAudio.src) { currentTrackKey = key; bgmAudio.src = BGM_TRACKS[key]; }
   bgmAudio.play().then(() => setBgmUi(true)).catch(() => {
-    if (autoPlayBound) return; autoPlayBound = true;
+    if (autoPlayBound) return;
+    autoPlayBound = true;
     document.addEventListener('pointerdown', (e) => {
       if (e.target && e.target.closest('#bgmToggle')) return;
-      initAudioContext(); bgmAudio.play().then(() => setBgmUi(true)).catch(() => {});
+      initAudioContext();
+      bgmAudio.play().then(() => setBgmUi(true)).catch(() => {});
     }, { once: true });
   });
 }
-function pauseBgmForVideo() { if (isBgmEnabled && !bgmAudio.paused) { bgmAudio.pause(); setBgmUi(false); } }
+function pauseBgmForMedia() {
+  if (isBgmEnabled && !bgmAudio.paused) {
+    bgmAudio.pause();
+    setBgmUi(false);
+  }
+}
 document.getElementById('bgmToggle').addEventListener('click', () => {
   initAudioContext();
   if (isBgmEnabled) { bgmAudio.pause(); setBgmUi(false); }
   else { bgmAudio.play().then(() => setBgmUi(true)).catch(() => {}); }
 });
 
-window.addEventListener('resize', () => { resizeCanvas(); initParticles(); if (thoughtsModal.classList.contains('open')) resizeFwCanvas(); });
-initGlobeInnerSnow(); renderXmasOrnaments(); resizeCanvas(); initParticles(); initSceneFromUrl();
-startAutoPlayBgm(); updateCountdowns(); setInterval(updateCountdowns, 1000);
-requestAnimationFrame(renderCanvas); renderNYConstellation();
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  initParticles();
+  if (thoughtsModal.classList.contains('open')) resizeFwCanvas();
+});
 
+initGlobeInnerSnow();
+renderXmasOrnaments();
+resizeCanvas();
+initParticles();
+initSceneFromUrl();
+startAutoPlayBgm();
+updateCountdowns();
+setInterval(updateCountdowns, 1000);
+requestAnimationFrame(renderCanvas);
+renderNYConstellation();
