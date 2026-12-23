@@ -11,7 +11,7 @@ const XMAS_MAIN_LETTER = {
 
 Merry Christmas, my precious. 🎄✨
 
-This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t😭—so that’s why I made this. I hope you like it and this makes smile a little bit🫠.
+This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t😭—so that’s why I made this. I hope you like it and this makes you smile a little bit 🫠.
 
 Thank you for being my safe place, my home, my only happiness, and my favourite person since we got to know each other🥺. Rest well, stay warm, and get ready for the coming New Year🤍.
 
@@ -1015,7 +1015,6 @@ document.getElementById('nyThoughtsBtn').addEventListener('click', () => {
 });
 document.getElementById('thoughtsCloseX').addEventListener('click', closeThoughtsModal);
 document.getElementById('btnLaunchFw').addEventListener('click', () => triggerUnsaidThought());
-fwCanvas.addEventListener('pointerdown', (e) => triggerUnsaidThought(e.clientX, Math.min(e.clientY, fwCanvas.height * 0.55)));
 
 /* -------------------- SECTION F: 4-TRACK BGM & INIT -------------------- */
 const BGM_TRACKS = {
