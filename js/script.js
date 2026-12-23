@@ -11,11 +11,11 @@ const XMAS_MAIN_LETTER = {
 
 Merry Christmas, my precious. 🎄✨
 
-This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t😭—so that’s why I made this. I hope you like it and can see all the effort I put into it.
+This is just something simple, and I don’t know if you’ve ever celebrated Christmas before, but I really wanted to celebrate it with you this year. I wish I could be right there celebrating together with you, but sadly I can’t😭—so that’s why I made this. I hope you like it and this makes smile a little bit🫠.
 
 Thank you for being my safe place, my home, my only happiness, and my favourite person since we got to know each other🥺. Rest well, stay warm, and get ready for the coming New Year🤍.
 
-ဒီလိုနေ့တွေမှာ ဝမ်ဝမ်း တစ်ကယ် ကုကုနဲ့တူတူ ရှိချင်တာပါ။ ရန်ကုန်မှာရှိရင် ကုကုကတော့ လုံးဝ No ဆိုပြီး ငြင်းမယ်တောင်ထင် 🤣။ ဒါမဲ့လည်း ထိုးရင်ထိုးခံရပါစေ ခဏပဲဖြစ်ဖြစ် ရအောင်လာတွေ့မှာ သိတယ်မလား 🙄
+ဒီလိုနေ့တွေမှာ ဝမ်ဝမ်း တစ်ကယ် ကုကုနဲ့တူတူ ရှိချင်တာပါ။ ရန်ကုန်မှာရှိရင် ကုကုကတော့ လုံးဝ No ဆိုပြီး ငြင်းမယ်တောင်ထင် 🤣။ ဒါမဲ့လည်း ထိုးရင်ထိုးခံရပါစေ ခဏပဲဖြစ်ဖြစ် ရအောင်လာတွေ့မှာ သိတယ်မလား 🙄။
 
 လက်ဆောင်လေးလည်း ပေးချင်—sweater ပါးပါးလေး လက်ဆောင်ပေးချင်တာ။ ပါးပါးလေးဆိုတော့လေ အရမ်းမပူပဲ ပေါ့ပေါ့ပါးပါးနဲ့ ဝတ်လို့ရတာလေးပေါ့။ ကုကုက တစ်ခါတစ်လေ အေးတတ်တော့လေ ဖက်ထားလို့လည်းမရတော့ကျ သိပ်ခံရမှာလေ🫠 ဆိုတော့ရတဲ့နည်းလေးနဲ့ အနွေးဓာတ်လေး ပေးချင်တာပေါ့ ဟီးဟီးးး။ ဒီလိုနေ့လေးမှာ ပေးရရင် အရမ်း special ဖြစ်မှာပဲ 😭။ ကုကုကတော့ မယုံပေမဲ့ ကုကုက အမြဲ ဝမ်ဝမ်းစိတ်ထဲမှာ ရှိတယ်နော် 🥺။ ကဲကဲ စာရှည်သွားပါပြီ။
 
@@ -55,7 +55,7 @@ const THINGS_LEFT_UNSAID = [
   },
   {
     text: `အယ် ကုနားထောင်ရတာမကြိုက်ဘူးဆိုပေမဲ့လေ စကားနဲ့ပြောမှရမယ်ထင်လို့ တစ်ကယ်ကအများကြီးပါပြောချင်တာတွေက ဒါပေမဲ့ New Year လေနော် စိတ်ရှုပ်စရာစကားတွေပြောလို့ဘယ်ဖြစ်မလဲ ပျော်ပျော်နေရမဲ့ဟာ ဒါလေးတော့နားထောင်ပေးပါဦးနော် 🥺`,
-    audio: 'audio/unsaid_voice.mp3'
+    audio: 'audio/unsaid_voice.m4a'
   }
 ];
 
