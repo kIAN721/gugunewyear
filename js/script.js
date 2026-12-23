@@ -938,36 +938,46 @@ function stopThoughtVoice() {
   thoughtAudio.currentTime = 0;
 }
 
+let thoughtRevealTimer = null;
+
 function triggerUnsaidThought(tapX, tapY) {
   initAudioContext();
   stopThoughtVoice();
+  clearTimeout(thoughtRevealTimer);
+
   const x = tapX ?? fwCanvas.width * (0.25 + Math.random() * 0.5);
   const y = tapY ?? fwCanvas.height * (0.2 + Math.random() * 0.25);
 
   utRockets.push({
-    x, y: fwCanvas.height, tx: x, ty: y, speed: 18,
+    x, y: fwCanvas.height, tx: x, ty: y, speed: 9.5,
     onBurst: () => {
-      thoughtIndex = (thoughtIndex + 1) % THINGS_LEFT_UNSAID.length;
-      const item = THINGS_LEFT_UNSAID[thoughtIndex];
-      const textVal = typeof item === 'string' ? item : (item.text || '');
-      const audioVal = typeof item === 'object' ? item.audio : '';
+      thoughtRevealTimer = setTimeout(() => {
+        thoughtIndex = (thoughtIndex + 1) % THINGS_LEFT_UNSAID.length;
+        const item = THINGS_LEFT_UNSAID[thoughtIndex];
+        const textVal = typeof item === 'string' ? item : (item.text || '');
+        const audioVal = typeof item === 'object' ? item.audio : '';
 
-      document.getElementById('thoughtsPrompt').classList.add('is-hidden');
-      thoughtCard.classList.remove('is-hidden');
-      document.getElementById('thoughtTag').textContent = `Things Left Unsaid #${thoughtIndex + 1}`;
-      document.getElementById('thoughtText').textContent = textVal;
-      thoughtScrollBody.scrollTop = 0;
+        document.getElementById('thoughtsPrompt').classList.add('is-hidden');
+        thoughtCard.classList.remove('is-hidden');
+        thoughtCard.style.animation = 'none';
+        void thoughtCard.offsetWidth;
+        thoughtCard.style.animation = '';
 
-      if (audioVal) {
-        thoughtAudio.src = audioVal;
-        thoughtAudio.load();
-        thoughtAudioWrap.classList.remove('is-hidden');
-      } else {
-        thoughtAudio.removeAttribute('src');
-        thoughtAudioWrap.classList.add('is-hidden');
-      }
+        document.getElementById('thoughtTag').textContent = `Things Left Unsaid #${thoughtIndex + 1}`;
+        document.getElementById('thoughtText').textContent = textVal;
+        thoughtScrollBody.scrollTop = 0;
 
-      document.getElementById('thoughtsCounter').textContent = `🎆 Things Left Unsaid (${thoughtIndex + 1} / ${THINGS_LEFT_UNSAID.length})`;
+        if (audioVal) {
+          thoughtAudio.src = audioVal;
+          thoughtAudio.load();
+          thoughtAudioWrap.classList.remove('is-hidden');
+        } else {
+          thoughtAudio.removeAttribute('src');
+          thoughtAudioWrap.classList.add('is-hidden');
+        }
+
+        document.getElementById('thoughtsCounter').textContent = `🎆 Things Left Unsaid (${thoughtIndex + 1} / ${THINGS_LEFT_UNSAID.length})`;
+      }, 380);
     }
   });
 }
