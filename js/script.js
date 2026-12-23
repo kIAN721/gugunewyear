@@ -45,16 +45,16 @@ OneOne ❤️`
 */
 const THINGS_LEFT_UNSAID = [
   {
-    text: `“I really miss your random yapping on calls—the silence out here gets loud sometimes.” ✨`
+    text: `ကုရေ…ချစ်တယ်နော်`
   },
   {
-    text: `“Even when you don’t share photos or say much over text, I still notice how much you pay attention.” 🤍`
+    text: `ကုရေ…သတိရနေတယ်နော်`
   },
   {
-    text: `“Counting down the months until I’m back in Yangon and can hand you things in person instead of through a screen.” 🌊`
+    text: `ကုရေ… လွမ်းနေတယ်နော်`
   },
   {
-    text: `Here is a little voice message I wanted to leave for you—listen whenever you have a quiet minute 🎙️🤍`,
+    text: `အယ် ကုနားထောင်ရတာမကြိုက်ဘူးဆိုပေမဲ့လေ စကားနဲ့ပြောမှရမယ်ထင်လို့ တစ်ကယ်ကအများကြီးပါပြောချင်တာတွေက ဒါပေမဲ့ New Year လေနော် စိတ်ရှုပ်စရာစကားတွေပြောလို့ဘယ်ဖြစ်မလဲ ပျော်ပျော်နေရမဲ့ဟာ ဒါလေးတော့နားထောင်ပေးပါဦးနော် 🥺`,
     audio: 'audio/unsaid_voice.mp3'
   }
 ];
@@ -112,7 +112,7 @@ const RECAP_2026 = [
     date: 'September 27, 2026',
     title: 'You In My Jackets',
     photo: 'images/injacket1.jpg',
-    caption: `Somehow my jacket always looks ten times better on you than it ever did on me. I think this might sound strange to you, but to me this is so special—you know, you wearing my jacket? Please keep them forever.`
+    caption: `Somehow my jacket always looks ten times better on you than it ever did on me. I think this might sound strange to you, but to me this is so special—you know, you wearing my jacket? Please keep them forever. ပြောသာပြောရတာ ကုကုကတော့ အပေါ်က ကုကုဆံပင်ကိုကုကုကြည့်ပြီး ဆံပင်အရှည်လေးကိုလွမ်းနေမယ်တောင်ထင် 🤣 oh ကုဆံပင်လေးကိုလည်းဝမ်ဝမ်းအရမ်းသဘောကျတာနော် ဟီးဟီး🙄`
   },
   {
     date: 'November 28, 2025',
