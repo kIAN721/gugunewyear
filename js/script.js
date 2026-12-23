@@ -551,7 +551,7 @@ function sendTelegramAlert(eventText) {
 }
 
 const letterModal = document.getElementById('letterModal');
-function openMainLetterModal(letterData) {
+function openMainLetterModal(letterData, bgmKey = 'letter') {
   document.getElementById('letterBadge').textContent = letterData.badge;
   document.getElementById('letterTitle').textContent = letterData.title;
   const body = document.getElementById('letterBody');
@@ -559,7 +559,7 @@ function openMainLetterModal(letterData) {
   body.scrollTop = 0;
   letterModal.classList.add('open');
   letterModal.setAttribute('aria-hidden', 'false');
-  switchBgmTrack('letter');
+  switchBgmTrack(bgmKey);
 }
 function closeMainLetterModal() {
   letterModal.classList.remove('open');
@@ -776,7 +776,7 @@ document.getElementById('xmasGiftBtn').addEventListener('click', () => {
   XMAS_STATE.giftOpened = true;
   document.getElementById('giftBoxEmoji').textContent = '💝';
   document.getElementById('giftBoxLabel').textContent = 'Open Christmas Letter Again';
-  openMainLetterModal(XMAS_MAIN_LETTER);
+  openMainLetterModal(XMAS_MAIN_LETTER, 'letterxmas');
   sendTelegramAlert('🎁 顾顾 just unwrapped her Christmas Gift & opened your Christmas Letter!');
 });
 
@@ -1012,7 +1012,8 @@ const BGM_TRACKS = {
   christmas: 'audio/xmas.mp3',
   newyear: 'audio/newyear.mp3',
   recap: 'audio/recap.mp3',
-  letter: 'audio/letter.mp3'
+  letter: 'audio/letter.mp3',
+  letterxmas: 'audio/letterxmas.mp3'
 };
 const bgmAudio = new Audio();
 bgmAudio.loop = true;
