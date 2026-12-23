@@ -61,112 +61,112 @@ const THINGS_LEFT_UNSAID = [
 
 const RECAP_2026 = [
   {
-    date: 'July 23, 2026',
+    date: 'July 22, 2026',
     title: 'The Day We Started Talking',
     photo: 'images/starttalk.jpg',
-    caption: 'The quiet little beginning that ended up becoming my favorite part of every single day.'
+    caption: `It was right after your birthday. I am glad that I said Hi on that day—I never thought you’d become this special to me.`
   },
   {
     date: 'July 31, 2026',
     title: 'First Video You Sent Me',
     photo: 'images/firstvid.mp4',
-    caption: 'I probably replayed this way too many times—it made my whole day instantly brighter.'
+    caption: `I know you are not much of a photo updater or video sender, but this one got me. I can’t tell you how much joy this brings me, and I replayed this way too many times—တစ်ကယ်ပါ🥹`
   },
   {
     date: 'August 2, 2026',
     title: 'Our First Call',
     photo: 'images/firstcall.jpg',
-    caption: 'Hearing your voice for the first time made everything feel so warm and real.'
+    caption: `This is our very first call. I still remember it was a random Sunday—morning for me and evening for you. You said you were too tired to text and couldn’t look at your phone anymore, so we called and talked about the most random things. I still remember some of them, and you can ask me later if you’re curious 🙄 Ah, and I’ve been so happy and loved talking with you on the phone ever since.`
   },
   {
     date: 'August 7, 2026',
     title: 'First Ever Flowers For You',
     photo: 'images/firstflowers.jpg',
-    caption: 'A small bouquet for someone who deserves all the prettiest things in the world.'
+    caption: `This was the very first flowers and very first gift for you. When you said that was your first bouquet, I was shocked—why has a girl like you never received flowers? အို ကုကုရေ… you deserve all the flowers in the world.`
   },
   {
     date: 'September 11, 2026',
     title: 'First Edit',
     photo: 'images/firstedit.mp4',
-    caption: 'My very first edit made just for you—hoping it would put a smile on your face.'
+    caption: `My very first edit made just for you—hoping it would put a smile on your face. Since then, I’ll do everything just to make you smile.`
   },
   {
     date: 'September 11, 2026',
     title: 'First Reaction From You',
     photo: 'images/firstreaction.jpg',
-    caption: 'Seeing your reaction right after made every single minute of making it worth it.'
+    caption: `This was the very first reaction I got from you and it made my whole day. Oh, how I love receiving this kind of reaction from you—even if it’s just a reaction, since it comes from you, it’s so important to me.`
   },
   {
     date: 'September 27, 2026',
     title: 'First Photo I Took For You',
     photo: 'images/firstphototook.jpg',
-    caption: 'My first time behind the camera with you—and honestly, you made it effortless.'
+    caption: `It was also the day we first met :) You will never know that I can never forget that day. My first time behind the camera with you, and I found out that I love taking photos of you since that day 😭☹️`
   },
   {
     date: 'September 27, 2026',
     title: 'First Photo Together',
     photo: 'images/firstpictgt.jpg',
-    caption: 'Our very first frame together—a memory I will always keep close to my heart.'
+    caption: `The day we first met and got our picture together. I don’t think you will believe how many times I replayed this day in my head—I remember every single detail, and oh god, I wish I could live in this moment forever :(`
   },
   {
     date: 'September 27, 2026',
     title: 'You In My Jackets',
     photo: 'images/injacket1.jpg',
-    caption: 'Somehow my jacket always looks ten times better on you than it ever did on me.'
+    caption: `Somehow my jacket always looks ten times better on you than it ever did on me. I think this might sound strange to you, but to me this is so special—you know, you wearing my jacket? Please keep them forever.`
   },
   {
     date: 'November 28, 2025',
     title: 'You In Red',
     photo: 'images/inred.jpg',
-    caption: 'Red really is your color—effortlessly stunning without even trying.'
+    caption: `I wasn’t there with you at this moment, but red really is your color—effortlessly stunning without even trying. So I put this photo here heheee 🙂‍↔️`
   },
   {
     date: 'November 10, 2026',
     title: 'You In Green',
     photo: 'images/ingreen.jpg',
-    caption: 'Soft, calm, and glowing—every color just seems to suit you.'
+    caption: `You in GREEN!!! Please, just how pretty are you—ခုထိမျက်လုံးထဲမြင်ယောင်နေတုန်းပဲ အဲ့နေ့လေးကိုလေ😣`
   },
   {
     date: 'November 14, 2026',
     title: 'You In My Jackets',
     photo: 'images/injacket2.jpg',
-    caption: 'Another day, another jacket stolen—and honestly, I never want it back.'
+    caption: `And you in another one of my jackets???? What do you mean you look really cool out there 😭 And I forgot to mention that ကုကုရေ ကုက jacket တွေနဲ့လည်း တအားလိုက်တာပဲ အားးးး`
   },
   {
     date: 'November 14, 2026',
     title: 'The Day I Confessed My Love For You',
     photo: 'images/confess.jpg',
-    caption: 'The day I finally gathered the courage to tell you everything my heart had been holding.'
+    caption: `အမှန်တိုင်းပြောရရင်လေ အဲ့နေ့က ရည်းစားစကားပြောဖို့ရည်ရွယ်ချက်မရှိခဲ့ဘူး ပြောမယ် တွေးထားတာမှန်တယ် ဒါမဲ့ စိတ်ထဲထင့်ခဲ့တယ် ပြီးတော့လေ ကုကုကသတိထားမိတယ်ရော အဲ့နေ့ကလေ ရင်ခုန်လိုက်တာမှမပြောနဲ့ စကားတွေပါလုံးပါတယ် ကားက air con နဲ့ဆိုပေမဲ့ ချွေးတွေပါထွက်နေတာ 🥹 ဒီနေ့ကိုလည်း ဘယ်လိုမေ့ရမှာတုန်းကွယ် နောက်ဆုံးကတော့ ကုကအဲ့နေ့မှာ အိုပြောမပြတတ်အောင်ကိုရိုးရိုးယဉ်ယဉ်အေးအေးလေးနဲ့ဖြစ်နေတာပါ ဘယ်လိုလေးမှန်းကိုမသိတာပါကွယ်☹️🤍`
   },
   {
     date: '2026',
     title: 'Our Little Calls in 2026',
     photo: 'images/littlecalls.jpg',
-    caption: 'From random laughs to quiet late-night talks—every single call with you meant the world.'
+    caption: `ဒါကတော့ ဖုန်းပြောခဲ့တဲ့ရက်လေးတွေပေါ့ you won’t believe how much I miss being on the phone with you—I just love hearing your voice😣`
   },
   {
     date: '2026',
     title: 'Favourite Edit',
     photo: 'images/favedit.mp4',
-    caption: 'Still my absolute favorite edit of you—never gets old no matter how many times I watch it.'
+    caption: `Still my absolute favorite edit of you—never gets old no matter how many times I watch it.`
   },
   {
     date: 'October 27, 2026',
     title: 'Favourite Picture of You',
     photo: 'images/favpic.jpg',
-    caption: 'My favorite picture of you in all of 2026—just pure warmth and my favorite smile.'
+    caption: `No matter how much I love other photos of you, I always find myself coming back to this😭🤍 ရိုးရိုးသတ်လည်းသေပါတယ် ကုကုရယ် ဒီအပြုံးလေးနဲ့သာဆိုလို့ကတော့ အိုလက်မြှောက်ဒူးထောက်အရှုံးပေးပါတယ် အခါခါသေဆိုလည်းသေပါ့မယ်လို့😖🤎 And I love how you’re smiling with no pressure on your shoulders—so pure, so natural, so warm. I would do anything just to put this kind of smile on your face :)`
   },
   {
     date: '2026',
     title: 'Favourite 11:11',
     photo: 'images/fav11.jpg',
-    caption: 'Every 11:11 wish I made this year had your name written all over it.'
+    caption: `Of course you are my favourite 11:11 🫠`
   },
   {
     date: 'November 17, 2026',
     title: 'Favourite Picture Together',
     photo: 'images/favpictgt.jpg',
-    caption: 'My favorite memory of us before setting sail—counting down the days until our next one in 2027. ❤️'
+    caption: `“လက်ကိုက်ဖြစ်တယ် သူလိုက်ကပ်အောင်လို့ဘာညာပေါ့🤣” ဒီအခိုက်အတန့်လေးကို အကြာကြီးသိမ်းထားပြီးနေလို့ရမလားဟင်☹️ pleaseeeeeeeeeeee`
   }
 ];
 
