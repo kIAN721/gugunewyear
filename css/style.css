@@ -869,3 +869,13 @@ button, a {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+.duration-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin: -6px 0 10px;
+}
+
+.header-card.compact .duration-note {
+  display: none;
+}
