@@ -67,6 +67,18 @@ const RECAP_2026 = [
     caption: `It was right after your birthday. I am glad that I said Hi on that day—I never thought you’d become this special to me.`
   },
   {
+    date: 'July 24, 2026',
+    title: 'အစ်ကို နဲ့ သမီး ကဏ္ဍ',
+    photo: 'images/ako.jpg',
+    caption: `ဒီတိုင်းပြန်ကြည့်တော့ နည်းနည်းရယ်ရလို့ထည့်ထားတာပါ 🥲🤣.`
+  },
+  {
+    date: 'July 29, 2026',
+    title: 'ကုကုလို့စခေါ်ဖြစ်တာလေးပေါ့',
+    photo: 'images/firstgugu.jpg',
+    caption: `အဲ့မတိုင်ခင်ကတော့ အစ်ကိုတွေရော သမီးတွေရော ညီမတွေရောနဲ့လေ 🥹🤣.`
+  },
+  {
     date: 'July 31, 2026',
     title: 'First Video You Sent Me',
     photo: 'images/firstvid.mp4',
