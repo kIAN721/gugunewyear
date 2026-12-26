@@ -79,6 +79,12 @@ const RECAP_2026 = [
     caption: `This is our very first call. I still remember it was a random Sunday—morning for me and evening for you. You said you were too tired to text and couldn’t look at your phone anymore, so we called and talked about the most random things. I still remember some of them, and you can ask me later if you’re curious 🙄 Ah, and I’ve been so happy and loved talking with you on the phone ever since.`
   },
   {
+    date: 'August 2, 2026',
+    title: 'First Rejection From You',
+    photo: 'images/firstrejection.jpg',
+    caption: `ပထမဆုံးအငြင်းခံရတာလေးပေါ့. အဲ့တုန်းက ကြိုက်တယ်လည်းမပြောရသေး စိတ်ဝင်စားတယ်လည်းမပြောရသေးပဲကို ငြင်းခံလိုက်ရပါတယ် 🥹. အပိုင်းတစ်ဇာတ်သိမ်းပါ ဒါမဲ့ ဇာတ်မသိမ်းချင်လို့ ရှေ့တိုးခဲ့ပါတယ် ဟုတ် 😔.`
+  },
+  {
     date: 'August 7, 2026',
     title: 'First Ever Flowers For You',
     photo: 'images/firstflowers.jpg',
