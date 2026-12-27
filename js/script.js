@@ -1,6 +1,6 @@
 /* ==========================================================================
    GUGUNEWYEAR - COMPLETE ENGINE
-   Edit all letters, Things Left Unsaid (+ voice note), and 18 memories in SECTION A.
+   Edit all letters, 7 star wishes, Things Left Unsaid (+ voice note), and 21 memories in SECTION A.
    ========================================================================== */
 
 /* -------------------- SECTION A: EASY CONTENT EDITS -------------------- */
@@ -28,24 +28,31 @@ OneOne`
 const NY_MAIN_LETTER = {
   badge: '🎆 Happy New Year 2027',
   title: 'Happy New Year 2027, 顾顾 ✨',
-  body: `Happy New Year ပါ ကုကု‌ရေ ✨🤍 
-  
-Starting from this year, I hope everything you wish to be and everything you want to do goes smoothly and comes true. I hope this year brings you happiness, joy, love, success, and everything that you deserve. May you also find the peace that your heart truly desires, never have to go through the same things as last year, and I truly hope this year is kind to you.
+  body: `Happy New Year, 顾顾 ✨🤍 Starting from this year, I hope everything you wish to be and everything you want to do goes smoothly and comes true. I hope this year brings you happiness, joy, love, success, and everything that you deserve. May you also find the peace that your heart truly desires, never have to go through the same things as last year, and I truly hope this year is kind to you.
 
 Meeting you and getting to know you was the best part of my life this year. We had so many moments together and made so many memories that will stay with me—I’ll keep them forever. As you already know, we can’t tell what kind of future is waiting for us, and maybe we’re young—though not too young—to talk about forever, but I still want to spend all the coming years together with you.
 
-ဝမ်ဝမ်း ကုကို စိတ်ညစ်စရာ စိတ်ရှုပ်စရာ အာရုံနောက်စရာတွေပေးခဲ့မိရင်လည်း တောင်းပန်ပါတယ်နော်. ပြီးတော့ ကုကုဘေးနားမှာ ရှိခွင့်ပေးလို့၊ ဂရုစိုက်ခွင့်ပေးလို့၊ ကုကုမှာ ကုကိုယ်တိုင်တောင် အချိန်မရှိတဲ့ကြားထဲကနေ အချိန်ပေးခဲ့လို့၊ တူတူရှိခဲ့ပေးလို့ အများကြီးကျေးဇူးတင်ပါတယ်နော်. တစ်ခုချင်းစီတိုင်းကို တန်ဖိုးထားပါတယ်. ခုထက်လည်း အများကြီးပိုပြီးရှိချင် အများကြီးဂရုစိုက်ပေးချင်ပါသေးတယ်. ဝမ်ဝမ်းကို ကုကုအနားမှာ ဆက်ပြီးရှိခွင့်ပေးပါဦးနော်. နောက်ဆုံးတစ်ခုအနေနဲ့ ဆက်ပြီးချစ်ခွင့်လည်းပေးပါနော် 🙄🤍.
-
-Once again, "Happy New Year ကုကုလေးရယ်......." 🤍
+ဝမ်ဝမ်း ကုကို စိတ်ညစ်စရာ စိတ်ရှုပ်စရာ အာရုံနောက်စရာတွေပေးခဲ့မိရင်လည်း တောင်းပန်ပါတယ်နော်. ပြီးတော့ ကုကုဘေးနားမှာ ရှိခွင့်ပေးလို့၊ ဂရုစိုက်ခွင့်ပေးလို့၊ ကုကုမှာ ကုကိုယ်တိုင်တောင် အချိန်မရှိတဲ့ကြားထဲကနေ အချိန်ပေးခဲ့လို့၊ တူတူရှိခဲ့ပေးလို့ အများကြီးကျေးဇူးတင်ပါတယ်နော်. တစ်ခုချင်းစီတိုင်းကို တန်ဖိုးထားပါတယ်. ခုထက်လည်း အများကြီးပိုပြီးရှိချင် အများကြီးဂရုစိုက်ပေးချင်ပါသေးတယ်. ဝမ်ဝမ်းကို ကုကုအနားမှာ ဆက်ပြီးရှိခွင့်ပေးပါဦးနော်. နောက်ဆုံးတစ်ခုအနေနဲ့ ဆက်ပြီးချစ်ခွင့်လည်းပေးပါနော် 🙄🤍
 
 Forever yours,
 OneOne`
 };
 
+/* 1-line wishes shown when tapping each of the 7 New Year stars */
+const STAR_WISHES = [
+  '✦1: Less stress & deeper, peaceful sleep 🌙',
+  '✦2: Smooth exams & everything going your way 📚',
+  '✦3: Good health, warm days & happy meals 🍲',
+  '✦4: Quiet peace for your heart, always 🤍',
+  '✦5: Brighter smiles with zero pressure ✨',
+  '✦6: More laughs & real moments together soon 💛',
+  '💖7: A gentle, lucky, unforgettable 2027 for you 🎆'
+];
+
 /*
   Add as many items as you want here.
   - Plain text only: { text: `...` }
-  - Text + Voice Message: { text: `...`, audio: 'audio/unsaid_voice.mp3' }
+  - Text + Voice Message: { text: `...`, audio: 'audio/unsaid_voice.m4a' }
 */
 const THINGS_LEFT_UNSAID = [
   {
@@ -293,11 +300,11 @@ function initSceneFromUrl() {
 }
 
 let toastTimer = null;
-function showToast(message) {
+function showToast(message, duration = 3000) {
   toastMsg.textContent = message;
   toastMsg.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastMsg.classList.remove('show'), 2500);
+  toastTimer = setTimeout(() => toastMsg.classList.remove('show'), duration);
 }
 
 function setupSecretDevBypass(buttonId, type) {
@@ -382,6 +389,7 @@ function updateCountdowns() {
       closeMainLetterModal();
       closeRecapModal();
       closeThoughtsModal();
+      closeWishModal();
     }
     renderNYConstellation();
   }
@@ -396,6 +404,7 @@ const skyStars = [];
 const sparklerParticles = [];
 const fireworkRockets = [];
 const fireworkSparks = [];
+const shootingStars = [];
 const FIREWORK_PALETTES = [
   ['#FDE68A', '#F59E0B', '#FEF2F2'],
   ['#EF4444', '#FCA5A5', '#FDE68A'],
@@ -447,6 +456,22 @@ function spawnSparkler(x, y) {
       color: Math.random() > 0.35 ? '#FDE68A' : '#FCA5A5'
     });
   }
+}
+
+function spawnShootingStar() {
+  const fromLeft = Math.random() > 0.35;
+  const startX = fromLeft ? cw * (0.05 + Math.random() * 0.35) : cw * (0.6 + Math.random() * 0.35);
+  const startY = ch * (0.08 + Math.random() * 0.28);
+  const vx = (fromLeft ? 1 : -1) * (9 + Math.random() * 4);
+  const vy = 3.2 + Math.random() * 2.2;
+  shootingStars.push({
+    x: startX,
+    y: startY,
+    vx,
+    vy,
+    length: 75 + Math.random() * 45,
+    alpha: 1
+  });
 }
 
 function launchSingleFirework(customX) {
@@ -504,6 +529,36 @@ function renderCanvas() {
     }
   }
 
+  for (let i = shootingStars.length - 1; i >= 0; i--) {
+    const st = shootingStars[i];
+    st.x += st.vx;
+    st.y += st.vy;
+    st.alpha -= 0.016;
+    if (Math.random() > 0.35) spawnSparkler(st.x, st.y);
+    if (st.alpha <= 0 || st.x < -120 || st.x > cw + 120 || st.y > ch + 120) {
+      shootingStars.splice(i, 1);
+      continue;
+    }
+    const tailX = st.x - st.vx * (st.length / 10);
+    const tailY = st.y - st.vy * (st.length / 10);
+    const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+    grad.addColorStop(0, `rgba(255, 251, 235, ${st.alpha})`);
+    grad.addColorStop(0.4, `rgba(253, 230, 138, ${st.alpha * 0.7})`);
+    grad.addColorStop(1, 'rgba(253, 230, 138, 0)');
+    ctx.beginPath();
+    ctx.moveTo(st.x, st.y);
+    ctx.lineTo(tailX, tailY);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(st.x, st.y, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
+    ctx.fill();
+  }
+
   for (let i = sparklerParticles.length - 1; i >= 0; i--) {
     const p = sparklerParticles[i];
     p.x += p.vx;
@@ -557,7 +612,7 @@ window.addEventListener('pointermove', (e) => {
   spawnSparkler(e.clientX, e.clientY);
 }, { passive: true });
 
-/* -------------------- SECTION D: TELEGRAM, LETTER & RECAP -------------------- */
+/* -------------------- SECTION D: TELEGRAM, LETTER, RECAP & WISH -------------------- */
 const TELEGRAM_CONFIG = {
   botToken: "8832112215:AAGga3nuyOUKmOcTPjLs1FcU8zS9Rf7QCrc",
   chatId: "1694644020"
@@ -592,6 +647,39 @@ document.getElementById('letterCloseX').addEventListener('click', closeMainLette
 document.getElementById('letterDoneBtn').addEventListener('click', closeMainLetterModal);
 letterModal.addEventListener('click', (e) => { if (e.target === letterModal) closeMainLetterModal(); });
 
+/* Make a 2027 Wish Modal */
+const wishModal = document.getElementById('wishModal');
+const wishInput = document.getElementById('wishInput');
+function openWishModal() {
+  wishInput.value = '';
+  wishModal.classList.add('open');
+  wishModal.setAttribute('aria-hidden', 'false');
+  setTimeout(() => wishInput.focus(), 120);
+}
+function closeWishModal() {
+  wishModal.classList.remove('open');
+  wishModal.setAttribute('aria-hidden', 'true');
+}
+document.getElementById('wishCloseX').addEventListener('click', closeWishModal);
+wishModal.addEventListener('click', (e) => { if (e.target === wishModal) closeWishModal(); });
+document.getElementById('wishLaunchBtn').addEventListener('click', () => {
+  initAudioContext();
+  const text = wishInput.value.trim();
+  if (!text) {
+    showToast('✨ Write a wish first before launching!');
+    wishInput.focus();
+    return;
+  }
+  closeWishModal();
+  playCelebrationChord();
+  for (let i = 0; i < 4; i++) setTimeout(() => spawnShootingStar(), i * 280);
+  setTimeout(() => launchSingleFirework(), 300);
+  setTimeout(() => launchSingleFirework(), 750);
+  showToast('🌠 Your 2027 wish has been sent to the stars 🤍', 3500);
+  sendTelegramAlert('🌠 顾顾 just launched a 2027 Wish into the stars!');
+});
+
+/* 2026 Recap Modal */
 const recapModal = document.getElementById('recapModal');
 const recapGridView = document.getElementById('recapGridView');
 const recapDetailView = document.getElementById('recapDetailView');
@@ -858,6 +946,11 @@ function handleStarTap(index) {
   }
   playChime(1.0 + index * 0.12);
   document.getElementById('nyHeaderCard').classList.add('compact');
+
+  if (STAR_WISHES[index]) {
+    showToast(STAR_WISHES[index], 3400);
+  }
+
   if (index === NY_STATE.connectedCount) {
     NY_STATE.connectedCount++;
     renderNYConstellation();
@@ -875,6 +968,7 @@ function handleStarTap(index) {
 document.getElementById('launchFireworkBtn').addEventListener('click', () => { initAudioContext(); launchSingleFirework(); launchSingleFirework(); });
 document.getElementById('nyRecapBtn').addEventListener('click', () => { initAudioContext(); if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return; playSparkleSfx(); openRecapModal(); sendTelegramAlert('📸 顾顾 just opened the 2026 Year Recap!'); });
 document.getElementById('nyLetterBtn').addEventListener('click', () => { initAudioContext(); if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return; launchSingleFirework(); openMainLetterModal(NY_MAIN_LETTER); sendTelegramAlert('💌 顾顾 just opened your Main 2027 New Year Letter!'); });
+document.getElementById('nyWishBtn').addEventListener('click', () => { initAudioContext(); if (!APP_STATE.nyUnlocked || NY_STATE.connectedCount < 7) return; playSparkleSfx(); openWishModal(); });
 
 /* -------------------- THINGS LEFT UNSAID (SCROLLABLE + VOICE) -------------------- */
 const thoughtsModal = document.getElementById('thoughtsModal');
@@ -1038,7 +1132,7 @@ document.getElementById('nyThoughtsBtn').addEventListener('click', () => {
 document.getElementById('thoughtsCloseX').addEventListener('click', closeThoughtsModal);
 document.getElementById('btnLaunchFw').addEventListener('click', () => triggerUnsaidThought());
 
-/* -------------------- SECTION F: 4-TRACK BGM & INIT -------------------- */
+/* -------------------- SECTION F: 5-TRACK BGM & INIT -------------------- */
 const BGM_TRACKS = {
   christmas: 'audio/xmas.mp3',
   newyear: 'audio/newyear.mp3',

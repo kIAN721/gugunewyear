@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Christmas & New Year 2027 — For 顾顾 ❤️</title>
-  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body data-scene="christmas">
-  <!-- Ambient Background Canvas (Snow / Stars / Sparklers / Fireworks) -->
+  <!-- Ambient Background Canvas (Snow / Stars / Sparklers / Fireworks / Shooting Stars) -->
   <canvas id="skyCanvas"></canvas>
 
   <!-- Sunrise Overlay for 2027 Finale -->
@@ -126,8 +126,11 @@
         <button id="nyLetterBtn" class="action-pill-btn primary-glow">
           <span>💌 2027 Letter</span>
         </button>
-        <button id="nyThoughtsBtn" class="action-pill-btn full-width-btn">
-          <span>🎆 Things Left Unsaid</span>
+        <button id="nyThoughtsBtn" class="action-pill-btn">
+          <span>🎆 Unsaid</span>
+        </button>
+        <button id="nyWishBtn" class="action-pill-btn">
+          <span>🌠 Make a Wish</span>
         </button>
       </div>
     </section>
@@ -233,9 +236,28 @@
     </div>
   </div>
 
+  <!-- ======================================================================
+       MODAL 4: MAKE A 2027 WISH
+       ====================================================================== -->
+  <div id="wishModal" class="modal-backdrop" aria-hidden="true">
+    <div class="glass-card modal-card wish-modal-card">
+      <div class="modal-header">
+        <span class="pill-badge gold-badge">🌠 2027 Wish</span>
+        <button id="wishCloseX" class="circle-icon-btn" aria-label="Close Wish">✕</button>
+      </div>
+      <h2 class="modal-title">Make a Wish for 2027</h2>
+      <p class="wish-sub">Type one wish for this year and launch it up into the night sky ✨</p>
+      <textarea id="wishInput" class="wish-textarea" rows="4" maxlength="240" placeholder="Write your 2027 wish here..."></textarea>
+      <p class="wish-privacy-note">Your wish stays between you and the stars 🤍</p>
+      <button id="wishLaunchBtn" class="action-pill-btn primary-glow full-width-btn">
+        <span>🌠 Launch to the Stars</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Toast Notification (Top) -->
   <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
 
-  <script src="js/script.js?v=10"></script>
+  <script src="js/script.js?v=12"></script>
 </body>
 </html>
