@@ -28,14 +28,18 @@ OneOne`
 const NY_MAIN_LETTER = {
   badge: '🎆 Happy New Year 2027',
   title: 'Happy New Year 2027, 顾顾 ✨',
-  body: `Happy New Year 2027, ကုကုလေး 🎆✨
+  body: `Happy New Year ပါ ကုကု‌ရေ ✨🤍 
+  
+Starting from this year, I hope everything you wish to be and everything you want to do goes smoothly and comes true. I hope this year brings you happiness, joy, love, success, and everything that you deserve. May you also find the peace that your heart truly desires, never have to go through the same things as last year, and I truly hope this year is kind to you.
 
-Even from out here on the ship, starting this year with you in mind still feels like the best part of my days. No matter how quiet texts get sometimes, I never take your warmth, your calls, or the time you give me for granted.
+Meeting you and getting to know you was the best part of my life this year. We had so many moments together and made so many memories that will stay with me—I’ll keep them forever. As you already know, we can’t tell what kind of future is waiting for us, and maybe we’re young—though not too young—to talk about forever, but I still want to spend all the coming years together with you.
 
-Here’s to less stress, good sleep, exams going your way, and lots of real moments once I’m back in Yangon. Take your time with everything—no rush, no pressure—just know I’m always cheering for you.
+ဝမ်ဝမ်း ကုကို စိတ်ညစ်စရာ စိတ်ရှုပ်စရာ အာရုံနောက်စရာတွေပေးခဲ့မိရင်လည်း တောင်းပန်ပါတယ်နော်. ပြီးတော့ ကုကုဘေးနားမှာ ရှိခွင့်ပေးလို့၊ ဂရုစိုက်ခွင့်ပေးလို့၊ ကုကုမှာ ကုကိုယ်တိုင်တောင် အချိန်မရှိတဲ့ကြားထဲကနေ အချိန်ပေးခဲ့လို့၊ တူတူရှိခဲ့ပေးလို့ အများကြီးကျေးဇူးတင်ပါတယ်နော်. တစ်ခုချင်းစီတိုင်းကို တန်ဖိုးထားပါတယ်. ခုထက်လည်း အများကြီးပိုပြီးရှိချင် အများကြီးဂရုစိုက်ပေးချင်ပါသေးတယ်. ဝမ်ဝမ်းကို ကုကုအနားမှာ ဆက်ပြီးရှိခွင့်ပေးပါဦးနော်. နောက်ဆုံးတစ်ခုအနေနဲ့ ဆက်ပြီးချစ်ခွင့်လည်းပေးပါနော် 🙄🤍.
 
-Forever in your corner,
-OneOne ❤️`
+Once again, "Happy New Year ကုကုလေးရယ်......." 🤍
+
+Forever yours,
+OneOne`
 };
 
 /*
